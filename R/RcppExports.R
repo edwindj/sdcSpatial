@@ -5,6 +5,26 @@ donut_adjust <- function(d, outer, inner = 0) {
     .Call(`_sdcSpatial_donut_adjust`, d, outer, inner)
 }
 
+dwt2_forward <- function(X, J, wavelet = "haar") {
+    .Call(`_sdcSpatial_dwt2_forward`, X, J, wavelet)
+}
+
+dwt2_inverse <- function(obj) {
+    .Call(`_sdcSpatial_dwt2_inverse`, obj)
+}
+
+kernel_smooth_mass <- function(X, h) {
+    .Call(`_sdcSpatial_kernel_smooth_mass`, X, h)
+}
+
+kernel_smooth_fft <- function(X, h) {
+    .Call(`_sdcSpatial_kernel_smooth_fft`, X, h)
+}
+
+kernel_smooth_tiled <- function(X, h, tile_size = 128L) {
+    .Call(`_sdcSpatial_kernel_smooth_tiled`, X, h, tile_size)
+}
+
 quadcount <- function(d, resolution = 100L, J = 4L) {
     .Call(`_sdcSpatial_quadcount`, d, resolution, J)
 }

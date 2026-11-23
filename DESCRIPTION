@@ -31,10 +31,14 @@ Suggests:
 Imports: 
     raster,
     methods,
-    Rcpp
+    Rcpp,
+    RcppArmadillo,
+    RcppParallel
 Depends:
    R (>= 3.5.0)
 VignetteBuilder: knitr
 LinkingTo: 
+    RcppArmadillo,
+    RcppParallel,
     Rcpp
 Config/roxygen2/version: 8.0.0
