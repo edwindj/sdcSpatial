@@ -1,0 +1,246 @@
+# sdcSpatial
+
+*Publishing a raster density map can reveal sensitive values*.
+`sdcSpatial` is an opensource R package for creating spatial density
+(raster) maps from point data while protecting the privacy of individual
+observations.
+
+`sdcSpatial` offers a `sdc_rast` class, based on
+[terra](https://cran.r-project.org/package=terra), that allows to:
+
+- find out which locations are considered sensitive / unsafe for
+  publishing: `plot_sensitive`, `is_sensitive`, `sensitivity_score`.
+- apply protection methods that reduce sensitivity and enhance spatial
+  patterns: `protect_smooth`, `protect_quadtree`, `protect_wavelet`,
+  `protect_neighborhood`, `protect_coarsen`.
+- remove sensitive locations: `remove_sensitive`.
+- get the relative as well as absolute densities that are safe to
+  publish: `release_rast`. These are `terra` rasters that can be used
+  with visualisation packages, such as `tmap` and `leaflet`.
+
+The class `sdc_raster` of earlier versions is based on the `raster`
+package. It still works, but is deprecated: replace
+[`sdc_raster()`](reference/sdc_raster.md) by
+[`sdc_rast()`](reference/sdc_rast.md), which has the same arguments.
+
+## Installation
+
+``` r
+
+install.packages("sdcSpatial")
+```
+
+To install the current development version of `sdcSpatial` with
+`devtools`
+
+``` r
+
+remotes::install_github("edwindj/sdcSpatial")
+```
+
+## Example
+
+``` r
+
+library(sdcSpatial)
+
+# create a sdc_rast from point data, with a resolution of 200m
+production <- sdc_rast(enterprises, "production", r = 200, min_count = 3)
+#> Loading required namespace: sp
+print(production)
+#> numeric sdc_rast object: 
+#>    resolution: 200 200 ,  max_risk: 0.95 , min_count: 3 
+#>    mean sensitivity score [0,1]:  0.6328234 
+#>    contains 8348 original records (microdata): do not share this object, see release_rast().
+
+# show which raster cells are sensitive
+plot(production)
+```
+
+![](reference/figures/README-example-1.png)
+
+``` r
+
+# but we can also retrieve directly the raster
+sensitive <- is_sensitive(production)
+
+
+``` r
+
+# what is the sensitivy fraction?
+||||||| 33a6c46
+<img src="man/figures/README-example-2.png" width="100%" />
+
+``` r
+# what is the sensitivy fraction?
+=======
+# what is the sensitivity fraction?
+>>>>>>> rcpparma
+sensitivity_score(production)
+#> [1] 0.6328234
+
+# let's smooth to reduce the sensitivity
+smoothed <- protect_smooth(production, bw = 400)
+plot(smoothed)
+```
+
+![](reference/figures/README-example-2.png)
+
+``` r
+
+
+# let's smooth to reduce the sensitivity, with higher resolution
+smoothed <- protect_smooth(production, bw = 400, smooth_fact = 4, keep_resolution = FALSE)
+plot(smoothed)
+```
+
+![](reference/figures/README-example-3.png)
+
+``` r
+
+<<<<<<< HEAD
+# what is the sensitivy fraction?
+||||||| 33a6c46
+# what is the sensitivy fraction?
+=======
+# what is the sensitivity fraction?
+>>>>>>> rcpparma
+sensitivity_score(smoothed)
+#> [1] 0.003305947
+
+<<<<<<< HEAD
+# let's remove the sensitive data.
+smoothed_safe <- remove_sensitive(smoothed, min_count = 3)
+plot(smoothed_safe)
+```
+
+![](reference/figures/README-example-5.png)
+
+``` r
+
+# let's communicate!
+production_mean <- mean(smoothed_safe)
+production_total <- sum(smoothed_safe)
+||||||| 33a6c46
+# let's remove the sensitive data.
+smoothed_safe <- remove_sensitive(smoothed, min_count = 3)
+plot(smoothed_safe)
+```
+
+![](reference/figures/README-example-5.png)
+
+``` r
+# let's communicate!
+production_mean <- mean(smoothed_safe)
+production_total <- sum(smoothed_safe)
+=======
+# let's communicate! This removes the remaining sensitive cells and the original data
+safe <- release_rast(smoothed, c("mean", "sum"))
+>>>>>>> rcpparma
+
+# and create a contour plot
+terra::contour(safe$mean, filled = TRUE, nlevels = 6, main = "Mean production")
+```
+
+![](reference/figures/README-example-4.png)
+
+``` r
+<<<<<<< HEAD
+
+
+# generated with R 3.6 >=
+#col <- hcl.colors(11, rev=TRUE)
+col <- c("#FDE333", "#C2DE34", "#7ED357", "#00C475", "#00B28A", "#009B95"
+        ,  "#008298", "#006791", "#274983", "#44286E", "#4B0055"
+        )
+raster::filledContour(production_total, nlevels = 11
+             , col = col
+             , main="Total production")
+||||||| 33a6c46
+
+# generated with R 3.6 >=
+#col <- hcl.colors(11, rev=TRUE)
+col <- c("#FDE333", "#C2DE34", "#7ED357", "#00C475", "#00B28A", "#009B95"
+        ,  "#008298", "#006791", "#274983", "#44286E", "#4B0055"
+        )
+raster::filledContour(production_total, nlevels = 11
+             , col = col
+             , main="Total production")
+=======
+terra::contour(
+  safe$sum,
+  filled = TRUE,
+  nlevels = 11,
+  col = hcl.colors(11, rev = TRUE),
+  main = "Total production"
+)
+>>>>>>> rcpparma
+```
+
+![](reference/figures/README-example-5.png)
+
+# Package index
+
+## All functions
+
+- [`disclosure_risk()`](disclosure_risk.md) : Calculate disclosure risk
+  for raster cells
+- [`dwellings`](dwellings.md) : Simulated dwellings data set
+- [`enterprises`](enterprises.md) : Simulated data set with enterprise
+  locations.
+- [`extract_matrix()`](extract_matrix.md) : extracts the matrix from a
+  raster, so that it conforms to geospatial data
+- [`hellinger_distance()`](hellinger_distance.md) : hellinger distance
+- [`is_sensitive()`](is_sensitive.md) : Return raster with sensitive
+  locations.
+- [`is_sensitive_at()`](is_sensitive_at.md) : Calculate the sensitivity
+  at x,y locations.
+- [`mask_donut()`](mask_donut.md) : Mask coordinates using donut
+  pertubation
+- [`mask_grid()`](mask_grid.md) : Mask coordinates using a grid
+- [`mask_random()`](mask_random.md) : Mask coordinates using random
+  pertubation
+- [`mask_voronoi()`](mask_voronoi.md) : Mask coordinates using voronoi
+  masking
+- [`mask_weighted_random()`](mask_weighted_random.md) : Mask coordinates
+  using weighted random pertubation
+- [`masked_values()`](masked_values.md) : Mask coordinates using random
+  pertubation
+- [`plot(`*`<sdc_raster>`*`)`](plot.sdc_raster.md)
+  [`plot(`*`<sdc_rast>`*`)`](plot.sdc_raster.md) : Plot a sdc_rast or
+  sdc_raster object
+- [`plot_sensitive()`](plot_sensitive.md) : Plot the sensitive cells
+- [`protect_coarsen()`](protect_coarsen.md) : Protect a raster by using
+  larger cells
+- [`protect_neighborhood()`](protect_neighborhood.md) : Protect a raster
+  by averaging over the neighborhood
+- [`protect_quadtree()`](protect_quadtree.md) : Protect a raster with a
+  quadtree method.
+- [`protect_smooth()`](protect_smooth.md) : Protect a raster by
+  smoothing
+- [`protect_wavelet()`](protect_wavelet.md) : Protect a raster with
+  wavelets
+- [`release_rast()`](release_rast.md) : Get a map that can be released
+- [`remove_sensitive()`](remove_sensitive.md)
+  [`mask_sensitive()`](remove_sensitive.md) : Remove sensitive cells
+  from raster
+- [`res(`*`<sdc_raster>`*`)`](res.md) [`res(`*`<sdc_rast>`*`)`](res.md)
+  : Resolution of a sdc_rast or sdc_raster
+- [`sdcSpatial`](sdcSpatial-package.md)
+  [`sdcSpatial-package`](sdcSpatial-package.md) : Privacy Protected maps
+- [`sdc_rast()`](sdc_rast.md) : Create a raster map with privacy
+  awareness, based on terra
+- [`sensitivity_score()`](sensitivity_score.md) : Mean sensitivity for
+  raster
+- [`smooth_raster()`](smooth_raster.md) : Create kde density version of
+  a raster
+- [`wrap(`*`<sdc_rast>`*`)`](wrap.md)
+  [`unwrap(`*`<packed_sdc_rast>`*`)`](wrap.md) : Save and restore a
+  sdc_rast
+
+# Articles
+
+### All vignettes
+
+- [Introduction sdcSpatial: privacy protected density
+  maps](sdcSpatial.md):
