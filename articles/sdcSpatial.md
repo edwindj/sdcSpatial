@@ -32,7 +32,7 @@ adjust locations with revealing sensitive values.
 library(sdcSpatial)
 ```
 
-### Data
+## Data
 
 `sdcSpatial` contains two simulated datasets with realistic locations:
 `dwellings` and `enterprises`. Lets have a look at the dataset
@@ -67,7 +67,7 @@ summary(enterprises)
 and `fined` (logical), and we are interested in their spatial
 distribution.
 
-### View the data
+## View the data
 
 Let’s first plot the locations of enterprises:
 
@@ -107,7 +107,7 @@ The important question is:
 
 > Can we publish this map or does it contain sensitive values?
 
-### Sensitive locations
+## Sensitive locations
 
 Let us see how many of the values are sensitive:
 
@@ -161,7 +161,7 @@ sensitive_cells <- is_sensitive(production)
 `sensitive_cells` is a `terra` raster which can be used for further
 inspection.
 
-### Reducing sensitivity
+## Reducing sensitivity
 
 Let us try to reduce the sensitivity of the map using a smoothing
 method:
@@ -319,7 +319,7 @@ sensitivity_score(fined_smooth)
 #> [1] 0.06224726
 ```
 
-#### Wavelets
+### Wavelets
 
 `protect_wavelet` (experimental) also adapts to the density of the data,
 but does not have to result in blocks. Wavelets are often used to
@@ -331,10 +331,6 @@ observations.
 Each detail is a difference between two sides, for example left and
 right. It is kept when both sides have at least `min_count`
 observations. Dense areas therefore keep more details than sparse areas.
-
-\<\<\<\<\<\<\< HEAD
-
-## \|\|\|\|\|\|\| 33a6c46
 
 ``` r
 
@@ -397,7 +393,7 @@ A few things to keep in mind:
   cells can then remain without being marked as sensitive, so do not use
   it for a map that you want to publish.
 
-#### Which method?
+### Which method?
 
 |  | `protect_smooth` | `protect_quadtree` | `protect_wavelet` |
 |----|----|----|----|
@@ -409,7 +405,7 @@ A few things to keep in mind:
 It is worthwhile to try more than one method, and to compare the results
 with the original map.
 
-### From `sdc_raster` to `sdc_rast`
+## From `sdc_raster` to `sdc_rast`
 
 Earlier versions of `sdcSpatial` used `sdc_raster`, which is based on
 the `raster` package. It is deprecated. `sdc_rast` has the same
@@ -426,10 +422,9 @@ enough to change the name. The differences are:
 - to save an object use `saveRDS(wrap(x), file)`, and
   `unwrap(readRDS(file))` to read it.
 
-### Thanks to `terra` and `raster`
+## Thanks to `terra` and `raster`
 
 `sdcSpatial` builds upon the excellent
 [terra](https://cran.r-project.org/package=terra) package, and before
 that on its predecessor
-[raster](https://cran.r-project.org/package=raster). \>\>\>\>\>\>\>
-rcpparma
+[raster](https://cran.r-project.org/package=raster).

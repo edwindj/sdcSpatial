@@ -84,9 +84,9 @@ distribution maps, assess the risk of disclosure in locations on the map
 and to suppress or adjust locations with revealing sensitive values.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/edwindj/sdcSpatial" class="external-link">sdcSpatial</a></span><span class="op">)</span></span></code></pre></div>
-<div class="section level3">
-<h3 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
-</h3>
+<div class="section level2">
+<h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
+</h2>
 <p><code>sdcSpatial</code> contains two simulated datasets with
 realistic locations: <code>dwellings</code> and
 <code>enterprises</code>. Lets have a look at the dataset
@@ -114,9 +114,9 @@ with point data (locations).</p>
 <code>production</code> (numeric) and <code>fined</code> (logical), and
 we are interested in their spatial distribution.</p>
 </div>
-<div class="section level3">
-<h3 id="view-the-data">View the data<a class="anchor" aria-label="anchor" href="#view-the-data"></a>
-</h3>
+<div class="section level2">
+<h2 id="view-the-data">View the data<a class="anchor" aria-label="anchor" href="#view-the-data"></a>
+</h2>
 <p>Let’s first plot the locations of enterprises:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">sp</span><span class="fu">::</span><span class="fu">plot</span><span class="op">(</span><span class="va">enterprises</span><span class="op">)</span></span></code></pre></div>
@@ -143,9 +143,9 @@ We have plotted the mean production, other stats are kept in the
 <p>Can we publish this map or does it contain sensitive values?</p>
 </blockquote>
 </div>
-<div class="section level3">
-<h3 id="sensitive-locations">Sensitive locations<a class="anchor" aria-label="anchor" href="#sensitive-locations"></a>
-</h3>
+<div class="section level2">
+<h2 id="sensitive-locations">Sensitive locations<a class="anchor" aria-label="anchor" href="#sensitive-locations"></a>
+</h2>
 <p>Let us see how many of the values are sensitive:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">production</span><span class="op">)</span></span>
@@ -182,9 +182,9 @@ side, so let us change that into 5:</p>
 <p><code>sensitive_cells</code> is a <code>terra</code> raster which can
 be used for further inspection.</p>
 </div>
-<div class="section level3">
-<h3 id="reducing-sensitivity">Reducing sensitivity<a class="anchor" aria-label="anchor" href="#reducing-sensitivity"></a>
-</h3>
+<div class="section level2">
+<h2 id="reducing-sensitivity">Reducing sensitivity<a class="anchor" aria-label="anchor" href="#reducing-sensitivity"></a>
+</h2>
 <p>Let us try to reduce the sensitivity of the map using a smoothing
 method:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
@@ -284,9 +284,9 @@ areas remain sensitive.</p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/sensitivity_score.html">sensitivity_score</a></span><span class="op">(</span><span class="va">fined_smooth</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.06224726</span></span></code></pre></div>
-<div class="section level4">
-<h4 id="wavelets">Wavelets<a class="anchor" aria-label="anchor" href="#wavelets"></a>
-</h4>
+<div class="section level3">
+<h3 id="wavelets">Wavelets<a class="anchor" aria-label="anchor" href="#wavelets"></a>
+</h3>
 <p><code>protect_wavelet</code> (experimental) also adapts to the
 density of the data, but does not have to result in blocks. Wavelets are
 often used to compress images: they split a map into a coarse version
@@ -297,12 +297,6 @@ are based on too few observations.</p>
 right. It is kept when both sides have at least <code>min_count</code>
 observations. Dense areas therefore keep more details than sparse
 areas.</p>
-<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="a6c46">||||||| 33a6c46<a class="anchor" aria-label="anchor" href="#a6c46"></a>
-</h2>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fined_wavelet</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/protect_wavelet.html">protect_wavelet</a></span><span class="op">(</span><span class="va">fined</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fined_wavelet</span>, col <span class="op">=</span> <span class="va">col</span><span class="op">)</span></span></code></pre></div>
@@ -349,9 +343,10 @@ areas;</li>
 cell. Unsafe cells can then remain without being marked as sensitive, so
 do not use it for a map that you want to publish.</li>
 </ul>
-<div class="section level4">
-<h4 id="which-method">Which method?<a class="anchor" aria-label="anchor" href="#which-method"></a>
-</h4>
+</div>
+<div class="section level3">
+<h3 id="which-method">Which method?<a class="anchor" aria-label="anchor" href="#which-method"></a>
+</h3>
 <table class="table">
 <colgroup>
 <col width="25%">
@@ -396,9 +391,10 @@ do not use it for a map that you want to publish.</li>
 <p>It is worthwhile to try more than one method, and to compare the
 results with the original map.</p>
 </div>
-<div class="section level3">
-<h3 id="from-sdc_raster-to-sdc_rast">From <code>sdc_raster</code> to <code>sdc_rast</code><a class="anchor" aria-label="anchor" href="#from-sdc_raster-to-sdc_rast"></a>
-</h3>
+</div>
+<div class="section level2">
+<h2 id="from-sdc_raster-to-sdc_rast">From <code>sdc_raster</code> to <code>sdc_rast</code><a class="anchor" aria-label="anchor" href="#from-sdc_raster-to-sdc_rast"></a>
+</h2>
 <p>Earlier versions of <code>sdcSpatial</code> used
 <code>sdc_raster</code>, which is based on the <code>raster</code>
 package. It is deprecated. <code>sdc_rast</code> has the same arguments
@@ -417,13 +413,11 @@ cells can be sensitive;</li>
 <code>unwrap(readRDS(file))</code> to read it.</li>
 </ul>
 </div>
-<div class="section level3">
-<h3 id="thanks-to-terra-and-raster">Thanks to <code>terra</code> and <code>raster</code><a class="anchor" aria-label="anchor" href="#thanks-to-terra-and-raster"></a>
-</h3>
+<div class="section level2">
+<h2 id="thanks-to-terra-and-raster">Thanks to <code>terra</code> and <code>raster</code><a class="anchor" aria-label="anchor" href="#thanks-to-terra-and-raster"></a>
+</h2>
 <p><code>sdcSpatial</code> builds upon the excellent <a href="https://cran.r-project.org/package=terra" class="external-link">terra</a> package, and
-before that on its predecessor <a href="https://cran.r-project.org/package=raster" class="external-link">raster</a>.
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; rcpparma</p>
-</div>
+before that on its predecessor <a href="https://cran.r-project.org/package=raster" class="external-link">raster</a>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
