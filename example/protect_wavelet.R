@@ -13,9 +13,9 @@ sensitivity_score(protected)
 blocks <- protect_wavelet(unemployed, wf = "haar")
 sensitivity_score(blocks)
 
-\donttest{
+# \donttest{
 plot(protected)
 plot(blocks)
 # the remaining sensitive cells are removed
 terra::plot(release_rast(protected))
-}
+# }

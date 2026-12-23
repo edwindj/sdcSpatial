@@ -50,3 +50,6 @@ remotes::install_github("edwindj/sdcSpatial")
 
 ```{r example, code=head(readLines("./example/protect_smooth.R")[-1],-1)}
 ```
+
+```{r example2, code=readLines("./example/protect_wavelet.R")}
+```

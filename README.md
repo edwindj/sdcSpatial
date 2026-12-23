@@ -23,8 +23,8 @@ observations.
 - find out which locations are considered sensitive / unsafe for
   publishing: `plot_sensitive`, `is_sensitive`, `sensitivity_score`.
 - apply protection methods that reduce sensitivity and enhance spatial
-  patterns: `protect_smooth`, `protect_quadtree`,
-  `protect_wavelet`, `protect_neighborhood`, `protect_coarsen`.
+  patterns: `protect_smooth`, `protect_quadtree`, `protect_wavelet`,
+  `protect_neighborhood`, `protect_coarsen`.
 - remove sensitive locations: `remove_sensitive`.
 - get the relative as well as absolute densities that are safe to
   publish: `release_rast`. These are `terra` rasters that can be used
@@ -72,18 +72,7 @@ plot(production)
 # but we can also retrieve directly the raster
 sensitive <- is_sensitive(production)
 
-
-``` r
-
-# what is the sensitivy fraction?
-||||||| 33a6c46
-<img src="man/figures/README-example-2.png" width="100%" />
-
-``` r
-# what is the sensitivy fraction?
-=======
 # what is the sensitivity fraction?
->>>>>>> rcpparma
 sensitivity_score(production)
 #> [1] 0.6328234
 
@@ -105,45 +94,12 @@ plot(smoothed)
 
 ``` r
 
-<<<<<<< HEAD
-# what is the sensitivy fraction?
-||||||| 33a6c46
-# what is the sensitivy fraction?
-=======
 # what is the sensitivity fraction?
->>>>>>> rcpparma
 sensitivity_score(smoothed)
 #> [1] 0.003305947
 
-<<<<<<< HEAD
-# let's remove the sensitive data.
-smoothed_safe <- remove_sensitive(smoothed, min_count = 3)
-plot(smoothed_safe)
-```
-
-<img src="man/figures/README-example-5.png" width="100%" />
-
-``` r
-
-# let's communicate!
-production_mean <- mean(smoothed_safe)
-production_total <- sum(smoothed_safe)
-||||||| 33a6c46
-# let's remove the sensitive data.
-smoothed_safe <- remove_sensitive(smoothed, min_count = 3)
-plot(smoothed_safe)
-```
-
-<img src="man/figures/README-example-5.png" width="100%" />
-
-``` r
-# let's communicate!
-production_mean <- mean(smoothed_safe)
-production_total <- sum(smoothed_safe)
-=======
 # let's communicate! This removes the remaining sensitive cells and the original data
 safe <- release_rast(smoothed, c("mean", "sum"))
->>>>>>> rcpparma
 
 # and create a contour plot
 terra::contour(safe$mean, filled = TRUE, nlevels = 6, main = "Mean production")
@@ -152,28 +108,6 @@ terra::contour(safe$mean, filled = TRUE, nlevels = 6, main = "Mean production")
 <img src="man/figures/README-example-4.png" alt="" width="100%" />
 
 ``` r
-<<<<<<< HEAD
-
-
-# generated with R 3.6 >=
-#col <- hcl.colors(11, rev=TRUE)
-col <- c("#FDE333", "#C2DE34", "#7ED357", "#00C475", "#00B28A", "#009B95"
-        ,  "#008298", "#006791", "#274983", "#44286E", "#4B0055"
-        )
-raster::filledContour(production_total, nlevels = 11
-             , col = col
-             , main="Total production")
-||||||| 33a6c46
-
-# generated with R 3.6 >=
-#col <- hcl.colors(11, rev=TRUE)
-col <- c("#FDE333", "#C2DE34", "#7ED357", "#00C475", "#00B28A", "#009B95"
-        ,  "#008298", "#006791", "#274983", "#44286E", "#4B0055"
-        )
-raster::filledContour(production_total, nlevels = 11
-             , col = col
-             , main="Total production")
-=======
 terra::contour(
   safe$sum,
   filled = TRUE,
@@ -181,7 +115,48 @@ terra::contour(
   col = hcl.colors(11, rev = TRUE),
   main = "Total production"
 )
->>>>>>> rcpparma
 ```
 
 <img src="man/figures/README-example-5.png" alt="" width="100%" />
+
+``` r
+unemployed <- sdc_rast(
+  dwellings[c("x", "y")],
+  dwellings$unemployed,
+  r = 200,
+  min_count = 10
+)
+sensitivity_score(unemployed)
+#> [1] 0.4572576
+
+protected <- protect_wavelet(unemployed)
+sensitivity_score(protected)
+#> [1] 0.005380201
+
+# blocks instead of a smooth map
+blocks <- protect_wavelet(unemployed, wf = "haar")
+sensitivity_score(blocks)
+#> [1] 0
+
+# \donttest{
+plot(protected)
+```
+
+<img src="man/figures/README-example2-1.png" alt="" width="100%" />
+
+``` r
+plot(blocks)
+```
+
+<img src="man/figures/README-example2-2.png" alt="" width="100%" />
+
+``` r
+# the remaining sensitive cells are removed
+terra::plot(release_rast(protected))
+```
+
+<img src="man/figures/README-example2-3.png" alt="" width="100%" />
+
+``` r
+# }
+```
