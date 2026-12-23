@@ -25,12 +25,7 @@ The locations are realistic, but the associated data is simulated.
 }
 \examples{
 \donttest{
-library(sdcSpatial)
-library(raster)
-
-data("enterprises")
-
-production <- sdc_raster(enterprises, "production", min_count = 10)
+production <- sdc_rast(enterprises, "production", min_count = 10)
 print(production)
 
 # show the average production per cell

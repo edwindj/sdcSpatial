@@ -2,12 +2,20 @@
 % Please edit documentation in R/plot.R
 \name{plot_sensitive}
 \alias{plot_sensitive}
-\title{Plot the sensitive cells of the sdc_raster.}
+\alias{plot_sensitive.sdc_raster}
+\alias{plot_sensitive.sdc_rast}
+\title{Plot the sensitive cells}
 \usage{
-plot_sensitive(x, value = "mean", main = "sensitive", col, ...)
+plot_sensitive(x, ...)
+
+\method{plot_sensitive}{sdc_raster}(x, value = "mean", main = "sensitive", col, ...)
+
+\method{plot_sensitive}{sdc_rast}(x, value = "mean", main = "sensitive", col = Blues10, ...)
 }
 \arguments{
-\item{x}{\link{sdc_raster} object}
+\item{x}{\code{\link[=sdc_rast]{sdc_rast()}} or \code{\link[=sdc_raster]{sdc_raster()}} object}
+
+\item{...}{passed on to the plot method of \code{x}.}
 
 \item{value}{\link{character} which value layer to be used for values,
 e.g. "sum", "count", "mean" (default).}
@@ -15,11 +23,12 @@ e.g. "sum", "count", "mean" (default).}
 \item{main}{\link{character} title of map.}
 
 \item{col}{color palette to be used, passed on to \code{\link[raster:plot]{raster::plot()}}.}
-
-\item{...}{passed on to \code{\link{plot.sdc_raster}}.}
+}
+\value{
+raster with the sensitive cells (invisible), see \code{\link[=is_sensitive]{is_sensitive()}}.
 }
 \description{
-Plots t the sensitive cells of the sdc_raster. The sensitive cells are
+Plots the sensitive cells of a \code{sdc_rast} or \code{sdc_raster}. The sensitive cells are
 plotted in red. The sensitive cells are determined using \code{\link{is_sensitive}}.
 }
 \seealso{
@@ -30,8 +39,9 @@ Other sensitive:
 \code{\link[=disclosure_risk]{disclosure_risk()}},
 \code{\link[=is_sensitive]{is_sensitive()}},
 \code{\link[=is_sensitive_at]{is_sensitive_at()}},
+\code{\link[=release_rast]{release_rast()}},
 \code{\link[=remove_sensitive]{remove_sensitive()}},
-\code{\link[=sdc_raster]{sdc_raster()}},
+\code{\link[=sdc_rast]{sdc_rast()}},
 \code{\link[=sensitivity_score]{sensitivity_score()}}
 }
 \concept{plotting}

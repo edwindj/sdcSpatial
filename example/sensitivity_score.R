@@ -1,5 +1,5 @@
 \donttest{
-consumption <- sdc_raster(dwellings[1:2], variable = dwellings$consumption, r = 500)
+consumption <- sdc_rast(dwellings[c("x", "y")], dwellings$consumption, r = 500)
 
 sensitivity_score(consumption)
 # same as

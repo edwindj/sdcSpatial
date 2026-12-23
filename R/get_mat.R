@@ -6,7 +6,7 @@ get_mat <- function(r){
 }
 
 to_mat <- function(A){
-  rws <- seq_len(ncols(A)) |> rev()
+  rws <- seq_len(ncol(A)) |> rev()
   t(A)[rws,]
 }
 

@@ -1,5 +1,5 @@
-
 # based on plot.dwt.2d
+#' @importFrom graphics axis lines
 plot_dwt2 <- function(x, cex.axis = 1, ...){
   J <- attributes(x)$J
   X <- x[[paste("LL", J, sep = "")]]

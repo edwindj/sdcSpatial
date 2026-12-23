@@ -2,38 +2,40 @@
 % Please edit documentation in R/is_sensitive_at.R
 \name{is_sensitive_at}
 \alias{is_sensitive_at}
-\title{Calculate sensitivity from  a sdc_raster at x,y locations.}
+\alias{is_sensitive_at.sdc_raster}
+\alias{is_sensitive_at.sdc_rast}
+\title{Calculate the sensitivity at x,y locations.}
 \usage{
 is_sensitive_at(x, xy, ...)
+
+\method{is_sensitive_at}{sdc_raster}(x, xy, ...)
+
+\method{is_sensitive_at}{sdc_rast}(x, xy, ...)
 }
 \arguments{
-\item{x}{\code{\link[=sdc_raster]{sdc_raster()}}}
+\item{x}{\code{\link[=sdc_rast]{sdc_rast()}} or \code{\link[=sdc_raster]{sdc_raster()}} object}
 
-\item{xy}{matrix of x and y coordinates, or a SpatialPoints or
-SpatialPointsDataFrame object}
+\item{xy}{matrix of x and y coordinates, or a spatial points object, see \code{\link[=sdc_rast]{sdc_rast()}}.}
 
-\item{...}{
-  Arguments passed on to \code{\link{is_sensitive}}
-  \describe{
-    \item{\code{max_risk}}{a risk value higher than \code{max_risk} will be sensitive.}
-    \item{\code{min_count}}{a count lower than \code{min_count} will be sensitive.}
-    \item{\code{risk_type}}{what kind of measure should be used (see details).}
-  }}
+\item{...}{passed on to \code{\link[=is_sensitive]{is_sensitive()}}}
 }
 \value{
-\code{logical} vector with
+\code{logical} vector with the sensitivity at each point.
 }
 \description{
-Calculate sensitivity from  a sdc_raster at x,y locations.
+Calculate the sensitivity at x,y locations.
 A typical use is to calculate the sensitivity for each of the locations \code{x}
 was created with (see example).
 }
 \examples{
 \donttest{
-production <- sdc_raster(enterprises, "production")
+production <- sdc_rast(enterprises, "production")
 
 # add the sensitive variable to original data set.
 enterprises$sensitive <- is_sensitive_at(production, enterprises)
+
+# which part of the enterprises is at a sensitive location?
+mean(enterprises$sensitive)
 }
 }
 \seealso{
@@ -41,8 +43,9 @@ Other sensitive:
 \code{\link[=disclosure_risk]{disclosure_risk()}},
 \code{\link[=is_sensitive]{is_sensitive()}},
 \code{\link[=plot_sensitive]{plot_sensitive()}},
+\code{\link[=release_rast]{release_rast()}},
 \code{\link[=remove_sensitive]{remove_sensitive()}},
-\code{\link[=sdc_raster]{sdc_raster()}},
+\code{\link[=sdc_rast]{sdc_rast()}},
 \code{\link[=sensitivity_score]{sensitivity_score()}}
 }
 \concept{sensitive}

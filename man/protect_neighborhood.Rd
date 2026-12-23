@@ -2,47 +2,43 @@
 % Please edit documentation in R/protect_neighborhood.R
 \name{protect_neighborhood}
 \alias{protect_neighborhood}
-\title{protects raster by summing over the neighborhood}
+\alias{protect_neighborhood.sdc_raster}
+\alias{protect_neighborhood.sdc_rast}
+\title{Protect a raster by averaging over the neighborhood}
 \usage{
-protect_neighborhood(x, radius = 10 * raster::res(x$value)[1], ...)
+protect_neighborhood(x, ...)
+
+\method{protect_neighborhood}{sdc_raster}(x, radius = 10 * raster::res(x$value)[1], ...)
+
+\method{protect_neighborhood}{sdc_rast}(x, radius = 10 * terra::res(x$value)[1], ...)
 }
 \arguments{
-\item{x}{\code{sdc_raster()} object to be protected}
-
-\item{radius}{of the neighborhood to take}
+\item{x}{\code{\link[=sdc_rast]{sdc_rast()}} or \code{\link[=sdc_raster]{sdc_raster()}} object to be protected}
 
 \item{...}{not used at the moment}
+
+\item{radius}{of the neighborhood to take, in the units of the map}
 }
 \value{
-\code{sdc_raster} object
+object of the same class as \code{x}
 }
 \description{
-protects raster by summing over the neighborhood
+Each cell is spread evenly over the cells within a distance \code{radius}. For a \code{sdc_rast} \code{min_count} is compared
+with the number of records within this distance.
 }
 \examples{
 \donttest{
-data(enterprises)
-
-# create a sdc_raster from point data with raster with
-# a resolution of 200m
-production <- sdc_raster(enterprises, variable = "production"
-                        , r = 200, min_count = 3)
-
+# create a raster map from point data with a resolution of 500m
+production <- sdc_rast(enterprises, "production", r = 500, min_count = 3)
 print(production)
 
-# plot the raster
-zlim <- c(0, 3e4)
 # show which raster cells are sensitive
-plot(production, zlim=zlim)
+plot(production)
 
-# let's smooth to reduce the sensitivity
-smoothed <- protect_smooth(production, bw = 400)
-plot(smoothed)
-
-neighborhood <- protect_neighborhood(production, radius=1000)
+neighborhood <- protect_neighborhood(production, radius = 1000)
 plot(neighborhood)
 
-# what is the sensitivy fraction?
+# what is the sensitivity fraction?
 sensitivity_score(neighborhood)
 }
 }

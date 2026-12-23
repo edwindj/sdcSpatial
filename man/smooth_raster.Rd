@@ -2,9 +2,13 @@
 % Please edit documentation in R/smooth_raster.R
 \name{smooth_raster}
 \alias{smooth_raster}
+\alias{smooth_raster.Raster}
+\alias{smooth_raster.SpatRaster}
 \title{Create kde density version of a raster}
 \usage{
-smooth_raster(
+smooth_raster(x, ...)
+
+\method{smooth_raster}{Raster}(
   x,
   bw = raster::res(x),
   smooth_fact = 5,
@@ -16,9 +20,21 @@ smooth_raster(
   type = c("Gauss", "circle", "rectangle"),
   ...
 )
+
+\method{smooth_raster}{SpatRaster}(
+  x,
+  bw = terra::res(x),
+  smooth_fact = 5,
+  keep_resolution = TRUE,
+  threshold = NULL,
+  type = c("Gauss", "circle"),
+  ...
+)
 }
 \arguments{
-\item{x}{raster object}
+\item{x}{\link[terra:SpatRaster-class]{terra::SpatRaster} or \code{raster::raster()} object}
+
+\item{...}{passed through to \code{\link[raster:focal]{raster::focal()}} for a \code{raster}, otherwise not used.}
 
 \item{bw}{bandwidth}
 
@@ -38,8 +54,10 @@ resolution as \code{x} or keep the disaggregated raster resulting from
 \item{threshold}{cells with a lower (weighted) value of this threshold will be removed.}
 
 \item{type}{what is the type of smoothing (see \code{raster::focal()})}
-
-\item{...}{passed through to \code{\link[terra:focal]{focal}}.}
+}
+\value{
+raster of the same class as \code{x}. For a \code{SpatRaster} the sum of each layer is preserved,
+and empty cells count as 0.
 }
 \description{
 Create kde density version of a raster

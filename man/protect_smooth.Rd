@@ -2,16 +2,41 @@
 % Please edit documentation in R/protect_smooth.R
 \name{protect_smooth}
 \alias{protect_smooth}
-\title{Protect a sdc_raster by smoothing}
+\alias{protect_smooth.sdc_raster}
+\alias{protect_smooth.sdc_rast}
+\title{Protect a raster by smoothing}
 \usage{
-protect_smooth(x, bw = raster::res(x$value), ...)
+protect_smooth(x, ...)
+
+\method{protect_smooth}{sdc_raster}(x, bw = raster::res(x$value), ...)
+
+\method{protect_smooth}{sdc_rast}(
+  x,
+  bw = terra::res(x$value),
+  smooth_fact = 5,
+  keep_resolution = TRUE,
+  weighted = FALSE,
+  ...
+)
 }
 \arguments{
-\item{x}{raster object}
+\item{x}{\code{\link[=sdc_rast]{sdc_rast()}} or \code{\link[=sdc_raster]{sdc_raster()}} object to be protected.}
 
-\item{bw}{bandwidth}
+\item{...}{for a \code{sdc_raster} passed on to \code{\link[=smooth_raster]{smooth_raster()}}, otherwise not used.}
 
-\item{...}{passed through to \code{\link[terra:focal]{focal}}.}
+\item{bw}{bandwidth: standard deviation of the kernel, in the units of the map.}
+
+\item{smooth_fact}{\code{integer}, only used for \code{keep_resolution = FALSE}: the cells of the result
+are \code{smooth_fact} times smaller in both directions.}
+
+\item{keep_resolution}{\code{logical}, should the result have the same resolution as \code{x}?}
+
+\item{weighted}{\code{logical}, how to count the records that contribute to a cell (\code{sdc_rast} only):
+\code{FALSE} counts each record as 1, \code{TRUE} counts it as its kernel weight
+divided by the weight in the center of the kernel. The latter is stricter.}
+}
+\value{
+object of the same class as \code{x}.
 }
 \description{
 \code{protect_smooth} reduces the sensitivity by applying a Gaussian smoother,
@@ -25,66 +50,59 @@ smoothing often visually enhances detection of spatial patterns.
 The kernel applied is a Gaussian kernel with a bandwidth \code{bw} supplied by the user.
 The smoother acts upon the \code{x$value$count} and \code{x$value$sum}
 from which a new \code{x$value$mean} is derived.
+
+For a \code{sdc_rast} the total \code{sum} and \code{count} of the map are preserved, also near the border. The disclosure
+risk is calculated from the largest contributions to a smoothed cell, and \code{min_count} is compared with
+the number of records that contribute to it (layer \code{contributors}): the records within
+the kernel, which ends at 3 times the bandwidth in the x and y direction. This is stricter than for a
+\code{sdc_raster}, for which \code{min_count} has hardly any effect after smoothing.
+
+The weight of a record decreases with its distance. A cell can thus have enough
+contributors, while just a few of them determine its value. Use \code{weighted = TRUE} to take this into account,
+especially for a logical variable, for which there is no check on dominance.
+
+For a \code{sdc_rast} the calculations use multiple threads, see \code{RcppParallel::setThreadOptions()} to limit the number.
 }
 \examples{
 \donttest{
 library(sdcSpatial)
-library(raster)
 
-data(enterprises)
-
-# create a sdc_raster from point data with raster with
-# a resolution of 200m
-production <- sdc_raster(enterprises, variable = "production"
-                        , r = 200, min_count = 3)
-
+# create a sdc_rast from point data, with a resolution of 200m
+production <- sdc_rast(enterprises, "production", r = 200, min_count = 3)
 print(production)
 
-# plot the raster
-zlim <- c(0, 3e4)
 # show which raster cells are sensitive
-plot(production, zlim=zlim)
+plot(production)
 
 # but we can also retrieve directly the raster
-sensitive <- is_sensitive(production, min_count = 3)
-plot(sensitive, col = c('white', 'red'))
+sensitive <- is_sensitive(production)
 
-# what is the sensitivy fraction?
+# what is the sensitivity fraction?
 sensitivity_score(production)
-# or equally
-cellStats(sensitive, mean)
 
 # let's smooth to reduce the sensitivity
 smoothed <- protect_smooth(production, bw = 400)
 plot(smoothed)
 
 # let's smooth to reduce the sensitivity, with higher resolution
-smoothed <- protect_smooth(production, bw = 400, smooth_fact=4, keep_resolution=FALSE)
+smoothed <- protect_smooth(production, bw = 400, smooth_fact = 4, keep_resolution = FALSE)
 plot(smoothed)
 
-# what is the sensitivy fraction?
+# what is the sensitivity fraction?
 sensitivity_score(smoothed)
 
-# let's remove the sensitive data.
-smoothed_safe <- remove_sensitive(smoothed, min_count = 3)
-plot(smoothed_safe)
-
-# let's communicate!
-production_mean <- mean(smoothed_safe)
-production_total <- sum(smoothed_safe)
+# let's communicate! This removes the remaining sensitive cells and the original data
+safe <- release_rast(smoothed, c("mean", "sum"))
 
 # and create a contour plot
-raster::filledContour(production_mean, nlevels = 6, main = "Mean production")
-
-
-# generated with R 3.6 >=
-#col <- hcl.colors(11, rev=TRUE)
-col <- c("#FDE333", "#C2DE34", "#7ED357", "#00C475", "#00B28A", "#009B95"
-        ,  "#008298", "#006791", "#274983", "#44286E", "#4B0055"
-        )
-raster::filledContour(production_total, nlevels = 11
-             , col = col
-             , main="Total production")
+terra::contour(safe$mean, filled = TRUE, nlevels = 6, main = "Mean production")
+terra::contour(
+  safe$sum,
+  filled = TRUE,
+  nlevels = 11,
+  col = hcl.colors(11, rev = TRUE),
+  main = "Total production"
+)
 }
 }
 \references{
@@ -99,7 +117,10 @@ on Privacy in Statistical Databases (pp. 347-359). Springer, Cham.
 }
 \seealso{
 Other protection methods:
+\code{\link[=protect_coarsen]{protect_coarsen()}},
 \code{\link[=protect_quadtree]{protect_quadtree()}},
+\code{\link[=protect_wavelet]{protect_wavelet()}},
+\code{\link[=release_rast]{release_rast()}},
 \code{\link[=remove_sensitive]{remove_sensitive()}}
 }
 \concept{protection methods}

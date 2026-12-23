@@ -19,7 +19,7 @@ mask_weighted_random <- function(x, k = 5, r = NULL, plot = FALSE){
   nn <- FNN::get.knn(x, k = k)
   d <- nn$nn.dist[,k]
 
-  if (is.finite(r)){
+  if (!is.null(r)){
     # restrict maximum distance to r
     d[d > r] <- r
   }

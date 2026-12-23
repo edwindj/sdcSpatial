@@ -21,7 +21,7 @@ knitr::opts_chunk$set(
 # preloading
 library(sdcSpatial)
 ```
- q
+
 Plotting data on a map is a popular and helpful tool to analyze spatial data. 
 R makes it easy to plot spatial data with packages such as `ggplot2`, 
 `tmap`, `mapview` or `leaflet`. 
@@ -57,8 +57,8 @@ data("enterprises")
 head(enterprises)
 ```
 
-`enterprises` is a `SpatialPointsDataFrame` object, but `sdc_raster` works
-equally well with `sf` and `data.frame` objects with point data (locations).
+`enterprises` is a `SpatialPointsDataFrame` object, but `sdc_rast` works
+equally well with `sf`, `terra` and `data.frame` objects with point data (locations).
 
 ```{r}
 summary(enterprises)
@@ -79,17 +79,17 @@ place: a better visualization method to reveal spatial patterns in this case
 is to create
 a raster or density plot. Since we are interested in the spatial distribution
 of `production` we would like to rasterize the data, which can be done with 
-`raster::rasterize` or `ggplot2::geom_tile` but for didactic sake we use
-`sdc_raster` to create a raster map with a 500m grid.
+`terra::rasterize` or `ggplot2::geom_tile` but for didactic sake we use
+`sdc_rast` to create a raster map with a 500m grid.
 
 ```{r}
-production <- sdc_raster(enterprises, "production", r = 500)
+production <- sdc_rast(enterprises, "production", r = 500)
 plot(production, value="mean", sensitive=FALSE, main="mean production")
 ```
 We have plotted the mean production, other stats are kept in the `production$value` object:
 
 ```{r}
-raster::plot(production$value[[1:3]])
+terra::plot(production$value[[c("sum", "count", "mean")]])
 ```
 
 The important question is:
@@ -115,8 +115,13 @@ so let us change that into 5:
 production$min_count <- 5
 production$max_risk <- 0.9
 # or equally 
-production <- sdc_raster(enterprises, "production"
-                        , r = 500, min_count = 5, max_risk = 0.9)
+production <- sdc_rast(
+  enterprises,
+  "production",
+  r = 500,
+  min_count = 5,
+  max_risk = 0.9
+)
 sensitivity_score(production)
 ```
 The score dropped, but which cells are we talking about?
@@ -126,7 +131,7 @@ plot(production)
 sensitive_cells <- is_sensitive(production)
 ```
 
-`sensitive_cells` is a `raster` which can be used for further inspection. 
+`sensitive_cells` is a `terra` raster which can be used for further inspection. 
 
 ## Reducing sensitivity
 
@@ -135,8 +140,20 @@ Let us try to reduce the sensitivity of the map using a smoothing method:
 ```{r}
 production_smoothed <- protect_smooth(production, bw = 500)
 plot(production_smoothed)
+sensitivity_score(production_smoothed)
 ```
-In this case smoothing reduced the number of sensitive locations drastically! 
+
+In this case smoothing removed all sensitive locations! Each cell now has a value that is based on at least
+`min_count` enterprises in its neighborhood, and is not dominated by one of them.
+
+Enterprises that are far away hardly contribute to a cell. With `weighted = TRUE` they
+also count for less when they are compared with `min_count`, which is stricter:
+
+```{r}
+production_smoothed <- protect_smooth(production, bw = 500, weighted = TRUE)
+plot(production_smoothed)
+sensitivity_score(production_smoothed)
+```
 
 Let us remove the remaining sensitive cells
 
@@ -145,17 +162,25 @@ production_safe <- remove_sensitive(production_smoothed)
 sensitivity_score(production_safe) # check, double check
 ```
 
-We can improve upon the "blocky" map by using `raster::disaggregate`. We can 
+`production_safe` still contains the original data of the enterprises, because these are needed to calculate the
+risk. So do not share this object, but use `release_rast`. It
+removes the sensitive cells and returns just the layers that you ask for, as a `terra` raster:
+
+```{r}
+mean_production <- release_rast(production_smoothed, "mean")
+mean_production
+```
+
+We can improve upon the "blocky" map by using `terra::disagg`. We can 
 plot the following:
 
 ```{r}
-mean_production <- mean(production_safe)
-mean_production <- raster::disaggregate(mean_production, 10, "bilinear")
+mean_production <- terra::disagg(mean_production, 10, method = "bilinear")
 # generated with R >= 3.6
 # col <- hcl.colors(10, "YlOrRd", rev = TRUE)
 col <- c("#FFFFC8", "#FEF1B2", "#FADC8A", "#F7C252", "#F5A400", "#F18000", 
          "#EB5500", "#D12D00", "#A90D00", "#7D0025")
-raster::plot(mean_production, col=col)
+terra::plot(mean_production, col=col)
 
 # library(leaflet)
 # leaflet() %>% 
@@ -171,7 +196,7 @@ First we create a more fine grained (pun not intended) raster for the variable
 `fined`. 
 
 ```{r}
-fined <- sdc_raster(enterprises, "fined", min_count = 5, r = 200, max_risk = 0.8)
+fined <- sdc_rast(enterprises, "fined", min_count = 5, r = 200, max_risk = 0.8)
 print(fined)
 ```
 
@@ -195,19 +220,88 @@ which has a sensitivity score of `r sensitivity_score(fined_qt)`.
 The method has the advantage of locally selecting the necessary resolution to 
 suppress sensitive values, while the `protect_smooth` method uses a fixed bandwidth.
 
-The protection result is blocky in comparison with the smoothing method, but safer if you 
-look at the sensitive cells in high fined areas.
+The protection result is blocky in comparison with the smoothing method, but it adapts
+to the density of the data. The smoothing method uses one bandwidth, so with the stricter weighted count some sparse areas
+remain sensitive.
 
 ```{r}
-fined_smooth <- protect_smooth(fined, bw = 500, keep_resolution=FALSE)
+fined_smooth <- protect_smooth(fined, bw = 500, keep_resolution = FALSE, weighted = TRUE)
 plot(fined_smooth, col = col)
 sensitivity_score(fined_smooth)
 ```
 
 
+### Wavelets
 
-## Thanks to `raster`
+`protect_wavelet` (experimental) also adapts to the density of the data, but does not have to result in blocks. Wavelets are
+often used to compress images: they split a map into a coarse version and details at different scales. Compression
+removes the details that you hardly see, `protect_wavelet` removes the details that are based on too few
+observations.
 
-`sdcSpatial` builds heavily upon the excellent [raster](https://cran.r-project.org/package=raster) package: it creates `raster` maps and uses the machinery of `raster` to calculate sensitivity
-and to apply protection methods to raster maps. 
+Each detail is a difference between two sides, for example left and right. It is kept when
+both sides have at least `min_count` observations. Dense areas therefore keep more details than sparse areas.
 
+```{r}
+fined_wavelet <- protect_wavelet(fined)
+plot(fined_wavelet, col = col)
+sensitivity_score(fined_wavelet)
+```
+
+After removing details, `protect_wavelet` checks which observations determine each cell, and removes more details where
+a cell is still sensitive. In this map no sensitive cells are left. In other maps some can remain, so
+use `release_rast` for publication, which removes them:
+
+```{r}
+mean_fined <- release_rast(fined_wavelet, "mean")
+```
+
+The white cells have no value, because their count is zero after protection. Some of them (124 of the 660)
+did contain enterprises.
+
+The argument `wf` sets the type of wavelet. The default `"la8"` is smooth, and `"haar"` consists of blocks,
+which looks like the result of `protect_quadtree`:
+
+```{r}
+fined_haar <- protect_wavelet(fined, wf = "haar")
+plot(fined_haar, col = col)
+sensitivity_score(fined_haar)
+```
+
+A few things to keep in mind:
+
+- set `min_count` and `max_risk` before calling `protect_wavelet`, because they determine which details are removed;
+- protection methods can be combined, each step starts from the result of the previous step. After a first step an observation
+is part of several cells, so its share in a cell is estimated on the safe side. More cells can then be marked as sensitive.
+A useful combination is `protect_quadtree(protect_wavelet(x))`: it only merges the cells that are still sensitive after
+`protect_wavelet`;
+- when many cells are still sensitive with `"haar"`, use a larger `depth`: this allows larger blocks in sparse areas;
+- `check = FALSE` is faster, but skips the check of each cell. Unsafe cells can then remain without being marked as
+sensitive, so do not use it for a map that you want to publish.
+
+### Which method?
+
+| | `protect_smooth` | `protect_quadtree` | `protect_wavelet` |
+|---|---|---|---|
+| Result | smooth | blocks | smooth (`"la8"`) or blocks (`"haar"`) |
+| Resolution | the same everywhere, set with `bw` | adapts to the density | adapts to the density |
+| Dense areas | flattened | keep their detail if all cells in a block are safe | keep part of their detail |
+| Useful for | the general spatial pattern | totals per block | local detail in a smooth map |
+
+It is worthwhile to try more than one method, and to compare the results with the original map.
+
+## From `sdc_raster` to `sdc_rast`
+
+Earlier versions of `sdcSpatial` used `sdc_raster`, which is based on the `raster` package. It is
+deprecated. `sdc_rast` has the same arguments and works with the same functions, so
+in most cases it is enough to change the name. The differences are:
+
+- the layers in `$value` are a `terra` raster instead of a `raster` brick;
+- the object also contains the original points, so use `release_rast` for publication;
+- after smoothing, `min_count` is compared with the number of observations that contribute to a cell. For
+`sdc_raster` `min_count` had hardly any effect after smoothing, so more cells can be sensitive;
+- to save an object use `saveRDS(wrap(x), file)`, and `unwrap(readRDS(file))` to read it.
+
+## Thanks to `terra` and `raster`
+
+`sdcSpatial` builds upon the excellent [terra](https://cran.r-project.org/package=terra) package, and before that
+on its predecessor [raster](https://cran.r-project.org/package=raster).

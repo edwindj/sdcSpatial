@@ -11,13 +11,13 @@ assess the risk of disclosure on a location and to suppress or adjust
 revealing values at certain locations.
 }
 \details{
-\code{sdcSpatial} working horse is the \code{\link[=sdc_raster]{sdc_raster()}} object upon which the
+\code{sdcSpatial} working horse is the \code{\link[=sdc_rast]{sdc_rast()}} object upon which the
 following methods can be applied:
 }
 \section{Sensitivity assessment}{
 
 \itemize{
-\item \code{\link[=plot.sdc_raster]{plot.sdc_raster()}}, \code{\link[=plot_sensitive]{plot_sensitive()}}
+\item \link[=plot.sdc_rast]{plot()}, \code{\link[=plot_sensitive]{plot_sensitive()}}
 \item \code{print}
 \item \code{\link[=is_sensitive]{is_sensitive()}}
 }
@@ -29,14 +29,18 @@ following methods can be applied:
 \item \code{\link[=remove_sensitive]{remove_sensitive()}}
 \item \code{\link[=protect_smooth]{protect_smooth()}}
 \item \code{\link[=protect_quadtree]{protect_quadtree()}}
+\item \code{\link[=protect_neighborhood]{protect_neighborhood()}}
+\item \code{\link[=protect_wavelet]{protect_wavelet()}}
+\item \code{\link[=protect_coarsen]{protect_coarsen()}}
 }
 }
 
 \section{Extraction}{
 
 \itemize{
-\item \code{sum}, extract the \code{sum} layer from a \code{sdc_raster} object
-\item \code{mean}, extract the \code{mean} layer from a \code{sdc_raster} object
+\item \code{\link[=release_rast]{release_rast()}}, get the safe cells, without the original records
+\item \code{sum}, extract the \code{sum} layer from a \code{sdc_rast} object
+\item \code{mean}, extract the \code{mean} layer from a \code{sdc_rast} object
 }
 }
 

@@ -153,17 +153,11 @@ namespace dwt2 {
     if (J < 0)
       throw std::invalid_argument("J must be non-negative");
 
-    const int scale = 1 << J;
-
     if (J >= 30)
       throw std::invalid_argument("J is too large");
 
-    if (J > 0 &&
-        (pr / (scale / 2) < (int) w.lo.size() ||
-        pc / (scale / 2) < (int) w.lo.size())) {
-      throw std::invalid_argument(
-          "Matrix too small for this wavelet and J"
-    )
+    const int scale = 1 << J;
+
     const int nr = X.n_rows;
     const int nc = X.n_cols;
 
@@ -178,6 +172,13 @@ namespace dwt2 {
         A(i, j) = X(i % nr, j % nc);
 
     const Wavelet w = get_wavelet(wavelet);
+
+    if (J > 0 &&
+        (pr / (scale / 2) < (int) w.lo.size() ||
+         pc / (scale / 2) < (int) w.lo.size())) {
+      throw std::invalid_argument(
+          "Matrix too small for this wavelet and J");
+    }
 
     mat tmp(pr, pc);
 
@@ -243,8 +244,8 @@ namespace dwt2 {
 
     for (int level = dwt.J; level >= 1; --level) {
 
-      // Inverse columns.
-      for (int j = 0; j < c; ++j) {
+      // Inverse columns: both the low and the high half.
+      for (int j = 0; j < 2*c; ++j) {
 
         lo.resize(r);
         hi.resize(r);

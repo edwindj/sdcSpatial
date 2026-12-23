@@ -10,8 +10,16 @@ hellinger_distance(x, y, ..., normalize = TRUE)
 \item{x}{matrix}
 
 \item{y}{matrix}
+
+\item{...}{not used at the moment}
+
+\item{normalize}{\code{logical}, should \code{x} and \code{y} be scaled to sum to 1?}
+}
+\value{
+\code{numeric} distance
 }
 \description{
 Hellinger distance calculates the difference between two
-probability distributions.
+probability distributions. It is 0 when they are equal and 1 when they do not
+overlap.
 }

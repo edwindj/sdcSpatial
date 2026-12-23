@@ -2,17 +2,29 @@
 % Please edit documentation in R/disclosure_risk.R
 \name{disclosure_risk}
 \alias{disclosure_risk}
+\alias{disclosure_risk.sdc_raster}
+\alias{disclosure_risk.sdc_rast}
 \title{Calculate disclosure risk for raster cells}
 \usage{
-disclosure_risk(x, risk_type = x$risk_type)
+disclosure_risk(x, ...)
+
+\method{disclosure_risk}{sdc_raster}(x, risk_type = x$risk_type, ...)
+
+\method{disclosure_risk}{sdc_rast}(x, risk_type = x$risk_type, ...)
 }
 \arguments{
-\item{x}{\code{\link{sdc_raster}} object.}
+\item{x}{\code{\link[=sdc_rast]{sdc_rast()}} or \code{\link[=sdc_raster]{sdc_raster()}} object.}
+
+\item{...}{not used at the moment}
 
 \item{risk_type}{\code{character}: "external", "internal", "discrete".}
 }
 \value{
-\link[raster:raster]{raster::raster} object with the disclosure risk.
+raster with the disclosure risk: \link[terra:SpatRaster-class]{terra::SpatRaster} for a \code{sdc_rast},
+\code{\link[raster:raster]{raster::raster()}} for a \code{sdc_raster}.
+
+For a \code{sdc_rast} a cell in which all values are zero has risk 1: publishing a total of zero
+reveals the value of each contributor.
 }
 \description{
 The disclosure risk function is used by \code{\link[=is_sensitive]{is_sensitive()}} to determine the risk of
@@ -34,8 +46,9 @@ Other sensitive:
 \code{\link[=is_sensitive]{is_sensitive()}},
 \code{\link[=is_sensitive_at]{is_sensitive_at()}},
 \code{\link[=plot_sensitive]{plot_sensitive()}},
+\code{\link[=release_rast]{release_rast()}},
 \code{\link[=remove_sensitive]{remove_sensitive()}},
-\code{\link[=sdc_raster]{sdc_raster()}},
+\code{\link[=sdc_rast]{sdc_rast()}},
 \code{\link[=sensitivity_score]{sensitivity_score()}}
 }
 \concept{sensitive}

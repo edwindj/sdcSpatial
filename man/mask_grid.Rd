@@ -9,7 +9,7 @@ mask_grid(x, r, plot = FALSE)
 \arguments{
 \item{x}{coordinates}
 
-\item{r}{grid resolution}
+\item{r}{grid resolution, or a \code{SpatRaster} or \code{Raster} object from which the resolution is taken}
 
 \item{plot}{if \code{TRUE} the points (black) and the pertubation (red) will be plotted}
 }
@@ -31,24 +31,22 @@ x_g <- mask_grid(x, r=1, plot=TRUE)
 set.seed(3)
 x_r <- mask_random(x, r=1, plot=TRUE)
 
-if (requireNamespace("FNN", quietly = TRUE)){
-  # weighted random pertubation
-  x_wr <- mask_weighted_random(x, k = 2, r = 4, plot=TRUE)
+x_d <- mask_donut(x, r_min=1, r_max=2, plot=TRUE)
+
+
+\donttest{
+  if (requireNamespace("FNN", quietly = TRUE)){
+    # weighted random pertubation
+    x_wr <- mask_weighted_random(x, k = 2, r = 4, plot=TRUE)
+  }
+
+  if ( requireNamespace("FNN", quietly = TRUE)
+    && requireNamespace("sf", quietly = TRUE)
+     ){
+    # voronoi masking, plotting needs package `sf`
+    x_vor <- mask_voronoi(x, r = 1, plot=TRUE)
+  }
 }
-
-if ( requireNamespace("FNN", quietly = TRUE)
-  && requireNamespace("sf", quietly = TRUE)
-   ){
-  # voronoi masking, plotting needs package `sf`
-  x_vor <- mask_voronoi(x, r = 1, plot=TRUE)
-}
-
-r_smooth <-
-  sdc_raster(enterprises, "production") |>
-  protect_smooth() |>
-  remove_sensitive()
-
-mask_values(enterprises, r_smooth)
 }
 \seealso{
 Other point pertubation:

@@ -8,6 +8,8 @@
 ^useR2019
 ^useR2024
 ^uros2023
+^uros2026
+^berlin_2024
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
@@ -16,5 +18,7 @@
 ^\.github$
 ^MUC2020$
 ^TODO.md$
+^PLAN\.md$
+^\.claude$
 ^articles$
 ^note.md$

@@ -2,7 +2,8 @@
 % Please edit documentation in R/plot.R
 \name{plot.sdc_raster}
 \alias{plot.sdc_raster}
-\title{Plot a sdc_raster object}
+\alias{plot.sdc_rast}
+\title{Plot a sdc_rast or sdc_raster object}
 \usage{
 \method{plot}{sdc_raster}(
   x,
@@ -12,22 +13,31 @@
   main = paste(substitute(x)),
   col
 )
+
+\method{plot}{sdc_rast}(
+  x,
+  value = "mean",
+  sensitive = TRUE,
+  ...,
+  main = deparse1(substitute(x)),
+  col = Blues10
+)
 }
 \arguments{
-\item{x}{\code{\link{sdc_raster}} object to be plotted}
+\item{x}{\code{\link[=sdc_rast]{sdc_rast()}} or \code{\link[=sdc_raster]{sdc_raster()}} object to be plotted}
 
 \item{value}{\code{character} which value layer to be used for plotting, e.g. "sum", "count", "mean" (default).}
 
 \item{sensitive}{\code{logical} show the sensitivity in the plot?}
 
-\item{...}{passed on to \code{\link[raster:plot]{raster::plot()}}}
+\item{...}{passed on to \code{\link[terra:plot]{terra::plot()}} or \code{\link[raster:plot]{raster::plot()}}}
 
 \item{main}{title of plot}
 
 \item{col}{color palette to be used, passed on to \code{\link[raster:plot]{raster::plot()}}.}
 }
 \description{
-Plot a sdc_raster object together with its sensitivity.
+Plot an object together with its sensitivity.
 }
 \details{
 When \code{sensitive} is set to \code{TRUE}, a side-by-side plot will be made of

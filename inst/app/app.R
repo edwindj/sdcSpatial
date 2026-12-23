@@ -50,27 +50,28 @@ server <- function(input, output) {
         enterprises
     })
 
-    org_raster <- reactive({
+    org_rast <- reactive({
         d <- data()
-        sdc_raster( d
-                  , r = input$r
-                  , min_count = input$min_count
-                  , max_risk = input$maxrisk
-                  , variable = "production"
-                  )
+        sdc_rast(
+          d,
+          "production",
+          r = input$r,
+          min_count = input$min_count,
+          max_risk = input$maxrisk
+        )
     })
 
-    smoothed_raster <- reactive({
-        protect_smooth(org_raster(), bw = input$bw)
+    smoothed_rast <- reactive({
+        protect_smooth(org_rast(), bw = input$bw)
     })
 
     output$sensitive <- renderPlot({
-        plot(org_raster(), main = "production")
+        plot(org_rast(), main = "production")
     })
 
     output$smoothed <- renderPlot({
         main <- paste("Smoothed (bw =", input$bw, ")")
-        plot(smoothed_raster(), main=main)
+        plot(smoothed_rast(), main=main)
     })
 }
 

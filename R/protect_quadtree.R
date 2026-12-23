@@ -12,19 +12,26 @@
 #' Currently the translation feature of the article is not (yet) implemented,
 #' for the original method does not take the `disclosure_risk` into account.
 #'
-#' @param x [`sdc_raster`] object to be protected.
+#' @param x [sdc_rast()] or [sdc_raster()] object to be protected.
 #' @param max_zoom `numeric`, restricts the number of zoom steps and thereby the max resolution for the
 #' blocks. Each step will zoom with a factor of 2 in x and y so the max resolution = resolution * 2^max_zoom.
-#' @inheritDotParams is_sensitive
-#' @return a [`sdc_raster`] object, in which sensitive cells have been recursively aggregated until not sensitive or
-#' when max_zoom has been reached.
+#' @inheritParams is_sensitive
+#' @param ... for a `sdc_raster` passed on to [is_sensitive()], otherwise not used.
+#' @return object of the same class as `x`, in which sensitive cells have been recursively aggregated until not sensitive or
+#' when max_zoom has been reached. For a `sdc_rast` layer `zoom` contains the zoom step of each cell.
 #' @export
 #' @example ./example/protect_quadtree.R
 #' @family protection methods
 #' @references Suñé, E., Rovira, C., Ibáñez, D., Farré, M. (2017).
 #' Statistical disclosure control on visualising geocoded population data using
 #' a structure in quadtrees, NTTS 2017
-protect_quadtree <- function(x, max_zoom = Inf, ...){
+protect_quadtree <- function(x, ...){
+  UseMethod("protect_quadtree")
+}
+
+#' @rdname protect_quadtree
+#' @export
+protect_quadtree.sdc_raster <- function(x, max_zoom = Inf, ...){
   # copy the object
   sdc <- x
 
@@ -36,7 +43,7 @@ protect_quadtree <- function(x, max_zoom = Inf, ...){
     z1 <- sdc$value
 
     #sdc1$value <- z1
-    z1$sens <- is_sensitive(sdc)
+    z1$sens <- is_sensitive(sdc, ...)
 
     # stopping criterium, thanks to Martin Moehler
     if (max(z1$sens[], na.rm = TRUE) < 1){
@@ -56,26 +63,29 @@ protect_quadtree <- function(x, max_zoom = Inf, ...){
     z2$count <- z2$count/z2$area
 
     if (sdc$type == "numeric"){
-      z2$max = raster::aggregate(sdc$value$max, fact = fact, fun = max)
-      z2$max <- z2$max / z2$area
-      # not correct, the max2 of max should be also used!
-      z2$max2 = raster::aggregate(sdc$value$max2, fact = fact, fun = max)
-      z2$max2 <- z2$max2 / z2$area
+      # blocks are nested, so use the original values: the values in sdc may
+      # already have been divided by the area in a previous zoom step.
+      z2$max <- raster::aggregate(x$value$max, fact = fact, fun = max) / z2$area
+      z2$max2 <- aggregate_max2(x$value, fact = fact) / z2$area
     }
     # reorder z1 to have same order as z2, implicitly dropping "mean'
-    z1 <- z1[[names(z2)]]
+    z1 <- z1[[c(names(z2), "scale")]]
 
     #only take value that were sensitive
-    z2 <- raster::mask(z2, z2$sens, maskvalue=0)
+    z2 <- raster::mask(z2, mask = z2$sens, maskvalue=0)
     z2 <- raster::disaggregate(z2, fact=fact)
+    z2$scale <- 1 / z2$area
 
     # crop needed because aggregate might have changed the raster size
     z2 <- raster::crop(z2, z1)
     z2 <- raster::cover(z2, z1)
 
+    # thanks to Michael Buchner
+    names(z2) <- names(z1)
+
     sdc$value$sum <- z2$sum
     sdc$value$count <- z2$count
-    sdc$value$scale <- sdc$value$scale / z2$area
+    sdc$value$scale <- z2$scale
 
     # not directly necessary to do here, but helps in debugging
     sdc$value$mean <- mean(sdc)
@@ -87,13 +97,95 @@ protect_quadtree <- function(x, max_zoom = Inf, ...){
   }
 
   # last check: if a lowest detail block is still sensitive, replace it with its highest detail.
-  # sens <- is_sensitive(sdc, ...)
+  sens <- is_sensitive(sdc, ...)
+  sdc$value$sens <- sens
   # value <- raster::mask(x$value, sens, maskvalue = 0)
   # value <- raster::cover(value, sdc$value)
   # sdc$value <- value
 
   # adjust scale
   sdc
+}
+
+#' @rdname protect_quadtree
+#' @export
+protect_quadtree.sdc_rast <- function(
+  x,
+  max_zoom = Inf,
+  max_risk = x$max_risk,
+  min_count = x$min_count,
+  risk_type = x$risk_type,
+  ...
+){
+  assert_known_support(x)
+  risk_type <- check_risk_type(x, risk_type)
+  nr <- terra::nrow(x$value)
+  nc <- terra::ncol(x$value)
+  base <- base_scale(x)
+
+  v <- cell_values(x)
+  if (is.null(v$zoom)){
+    v$zoom <- 0
+  }
+  # removed cells do not contribute
+  v$zoom[is.na(v$zoom)] <- 0
+  if (!is_spread(x)){
+    x$data <- records_in_use(x)
+  }
+
+  zoom <- seq_len(floor(log2(min(nr, nc))))
+  zoom <- zoom[zoom <= max_zoom]
+
+  for (z in zoom){
+    sensitive <- cell_sensitive(
+      v,
+      max_risk = max_risk,
+      min_count = min_count,
+      risk_type = risk_type
+    )
+    sensitive <- sensitive %in% TRUE
+    if (!any(sensitive)){
+      break
+    }
+
+    block <- quad_block(nr, nc, fact = 2^z)
+    # cells can already be part of a block of this size or larger
+    merge <- block %in% block[sensitive] & v$zoom < z
+    if (!any(merge)){
+      next
+    }
+
+    b <- sum_blocks(v, block, n = max(block), records = countable(v$count, x))
+    if (x$type == "numeric" && !is_spread(x)){
+      # a record is within one block, so its contribution is known
+      l <- largest_two(block[x$data$cell], x$data$value, n = max(block))
+      b$max <- l$max
+      b$max2 <- l$max2
+    }
+
+    # the values are spread evenly over the block
+    size <- tabulate(block)
+    for (n in value_layers(x)){
+      v[[n]][merge] <- (b[[n]] / size)[block[merge]]
+    }
+    if (!is.null(b$contributors)){
+      v$contributors[merge] <- b$contributors[block[merge]]
+    }
+    v$scale[merge] <- (base / size)[block[merge]]
+    v$zoom[merge] <- z
+    if (x$support == "cell"){
+      x$support <- "block"
+    }
+  }
+  x$value <- as_layers(v, x$value)
+  x
+}
+
+# number of the quadtree block of each cell, counting from the upper left corner
+quad_block <- function(nr, nc, fact){
+  row <- rep(seq_len(nr) - 1, each = nc)
+  col <- rep(seq_len(nc) - 1, times = nr)
+  as.integer(row %/% fact * ceiling(nc / fact) + col %/% fact + 1)
 }
 
 # N <- 4

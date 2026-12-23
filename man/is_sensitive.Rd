@@ -2,23 +2,43 @@
 % Please edit documentation in R/is_sensitive.R
 \name{is_sensitive}
 \alias{is_sensitive}
+\alias{is_sensitive.sdc_raster}
+\alias{is_sensitive.sdc_rast}
 \title{Return raster with sensitive locations.}
 \usage{
-is_sensitive(
+is_sensitive(x, ...)
+
+\method{is_sensitive}{sdc_raster}(
   x,
   max_risk = x$max_risk,
   min_count = x$min_count,
-  risk_type = x$risk_type
+  risk_type = x$risk_type,
+  ...
+)
+
+\method{is_sensitive}{sdc_rast}(
+  x,
+  max_risk = x$max_risk,
+  min_count = x$min_count,
+  risk_type = x$risk_type,
+  ...
 )
 }
 \arguments{
-\item{x}{\code{\link{sdc_raster}} object.}
+\item{x}{\code{\link[=sdc_rast]{sdc_rast()}} or \code{\link[=sdc_raster]{sdc_raster()}} object.}
+
+\item{...}{not used at the moment}
 
 \item{max_risk}{a risk value higher than \code{max_risk} will be sensitive.}
 
-\item{min_count}{a count lower than \code{min_count} will be sensitive.}
+\item{min_count}{a count lower than \code{min_count} will be sensitive. For a smoothed \code{sdc_rast} this is
+the number of records that contribute to a cell, see \code{\link[=protect_smooth]{protect_smooth()}}.}
 
 \item{risk_type}{what kind of measure should be used (see details).}
+}
+\value{
+logical raster, \code{NA} for empty cells: \link[terra:SpatRaster-class]{terra::SpatRaster} for a \code{sdc_rast},
+\code{\link[raster:raster]{raster::raster()}} for a \code{sdc_raster}.
 }
 \description{
 Create a binary raster with sensitive locations.
@@ -35,18 +55,15 @@ Different risk functions can be used:
 }
 \examples{
 \donttest{
-dwellings_sp <- dwellings
-sp::coordinates(dwellings_sp) <- ~ x + y
-tryCatch(
-  # does not work on some OS versions
-  sp::proj4string(dwellings_sp) <- "+init=epsg:28992"
-)
 # create a 1km grid
-unemployed <- sdc_raster(dwellings_sp, dwellings_sp$unemployed, r = 1e3)
+unemployed <- sdc_rast(dwellings[c("x", "y")], dwellings$unemployed, r = 1e3)
 print(unemployed)
 
 # retrieve the sensitive cells
 is_sensitive(unemployed)
+
+# with a different norm
+is_sensitive(unemployed, min_count = 20)
 }
 }
 \seealso{
@@ -54,8 +71,9 @@ Other sensitive:
 \code{\link[=disclosure_risk]{disclosure_risk()}},
 \code{\link[=is_sensitive_at]{is_sensitive_at()}},
 \code{\link[=plot_sensitive]{plot_sensitive()}},
+\code{\link[=release_rast]{release_rast()}},
 \code{\link[=remove_sensitive]{remove_sensitive()}},
-\code{\link[=sdc_raster]{sdc_raster()}},
+\code{\link[=sdc_rast]{sdc_rast()}},
 \code{\link[=sensitivity_score]{sensitivity_score()}}
 }
 \concept{sensitive}

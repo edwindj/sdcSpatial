@@ -2,7 +2,7 @@
 % Please edit documentation in R/sdc_raster.R
 \name{sdc_raster}
 \alias{sdc_raster}
-\title{Create a raster map with privacy awareness}
+\title{Create a raster map with privacy awareness (deprecated)}
 \usage{
 sdc_raster(
   x,
@@ -22,7 +22,7 @@ that is used to create a raster map.}
 \item{variable}{name of data column or \code{numeric} with same length as \code{x}
 to be used for the data in the raster map.}
 
-\item{r}{either a desired resolution or a pre-existing \link[raster:raster]{raster} object.
+\item{r}{either a desired resolution or a pre-existing \code{\link[raster:raster]{raster::raster()}} object.
 In the first case, the crs of \code{x} (if present) will be used, in the latter
 the properties of the \code{r} will be kept.}
 
@@ -50,11 +50,15 @@ of protection operation \code{\link[=protect_smooth]{protect_smooth()}} or \code
 }
 }
 \description{
+\code{sdc_raster} is deprecated, because it is based on the \code{raster} package. Use \code{\link[=sdc_rast]{sdc_rast()}} instead: it
+has the same arguments, and the functions of this package work for both. Note that the
+disclosure risk of a protected \code{sdc_rast} is calculated more strictly, see \code{\link[=protect_smooth]{protect_smooth()}}.
+}
+\details{
 \code{sdc_raster} creates multiple \code{\link[raster:raster]{raster::raster}} objects
 ("count", "mean", "sum") from supplied point data \code{x} and calculates
 the sensitivity to privacy disclosure for each raster location.
-}
-\details{
+
 A \code{sdc_raster} object is the vehicle that does the book keeping for calculating
 sensitivity. Protection methods work upon a \code{sdc_raster} and return a new
 \code{sdc_raster} in which the sensitivity is reduced.
@@ -62,33 +66,17 @@ The sensitivity of the map can be assessed with \link{sensitivity_score},
 \code{\link[=plot.sdc_raster]{plot.sdc_raster()}}, \code{\link[=plot_sensitive]{plot_sensitive()}} or \code{print}.
 Reducing the sensitivity can be done with \code{\link[=protect_smooth]{protect_smooth()}},
 \code{\link[=protect_quadtree]{protect_quadtree()}} and \code{\link[=remove_sensitive]{remove_sensitive()}}. Raster maps for \code{mean},
-\code{sum} and \code{count} data can be extracted from the \verb{$value} (\code{\link[raster:brick]{brick()}}).
+\code{sum} and \code{count} data can be extracted from the \verb{$value} (\code{\link[raster:brick]{raster::brick()}}).
 }
 \examples{
 \donttest{
-library(raster)
-prod <- sdc_raster(enterprises, field = "production", r = 500)
+# sdc_raster is deprecated, instead of
+prod <- suppressWarnings(sdc_raster(enterprises, "production", r = 500))
 print(prod)
 
-prod <- sdc_raster(enterprises, field = "production", r = 1e3)
+# use
+prod <- sdc_rast(enterprises, "production", r = 500)
 print(prod)
-
-# get raster with the average production per cell averaged over the enterprises
-prod_mean <- mean(prod)
-summary(prod_mean)
-
-# get raster with the total production per cell
-prod_total <- sum(prod)
-summary(prod_total)
 }
 }
-\seealso{
-Other sensitive:
-\code{\link[=disclosure_risk]{disclosure_risk()}},
-\code{\link[=is_sensitive]{is_sensitive()}},
-\code{\link[=is_sensitive_at]{is_sensitive_at()}},
-\code{\link[=plot_sensitive]{plot_sensitive()}},
-\code{\link[=remove_sensitive]{remove_sensitive()}},
-\code{\link[=sensitivity_score]{sensitivity_score()}}
-}
-\concept{sensitive}
+\keyword{internal}

@@ -2,18 +2,28 @@
 % Please edit documentation in R/sensitivity_score.R
 \name{sensitivity_score}
 \alias{sensitivity_score}
+\alias{sensitivity_score.sdc_raster}
+\alias{sensitivity_score.sdc_rast}
 \title{Mean sensitivity for raster}
 \usage{
-sensitivity_score(x, max_risk = x$max_risk, min_count = x$min_count, ...)
+sensitivity_score(x, ...)
+
+\method{sensitivity_score}{sdc_raster}(x, max_risk = x$max_risk, min_count = x$min_count, ...)
+
+\method{sensitivity_score}{sdc_rast}(x, max_risk = x$max_risk, min_count = x$min_count, ...)
 }
 \arguments{
-\item{x}{\code{\link{sdc_raster}} object.}
+\item{x}{\code{\link[=sdc_rast]{sdc_rast()}} or \code{\link[=sdc_raster]{sdc_raster()}} object.}
+
+\item{...}{passed on to \code{\link[=is_sensitive]{is_sensitive()}}}
 
 \item{max_risk}{a risk value higher than \code{max_risk} will be sensitive.}
 
-\item{min_count}{a count lower than \code{min_count} will be sensitive.}
-
-\item{...}{passed on to \code{\link{is_sensitive}}}
+\item{min_count}{a count lower than \code{min_count} will be sensitive. For a smoothed \code{sdc_rast} this is
+the number of records that contribute to a cell, see \code{\link[=protect_smooth]{protect_smooth()}}.}
+}
+\value{
+\code{numeric}, \code{NaN} if there are no cells with a value.
 }
 \description{
 \code{sensitivity_score} calculates the fraction of cells (with a value)
@@ -21,7 +31,7 @@ that are considered sensitive according to the used \code{\link{disclosure_risk}
 }
 \examples{
 \donttest{
-consumption <- sdc_raster(dwellings[1:2], variable = dwellings$consumption, r = 500)
+consumption <- sdc_rast(dwellings[c("x", "y")], dwellings$consumption, r = 500)
 
 sensitivity_score(consumption)
 # same as
@@ -37,7 +47,8 @@ Other sensitive:
 \code{\link[=is_sensitive]{is_sensitive()}},
 \code{\link[=is_sensitive_at]{is_sensitive_at()}},
 \code{\link[=plot_sensitive]{plot_sensitive()}},
+\code{\link[=release_rast]{release_rast()}},
 \code{\link[=remove_sensitive]{remove_sensitive()}},
-\code{\link[=sdc_raster]{sdc_raster()}}
+\code{\link[=sdc_rast]{sdc_rast()}}
 }
 \concept{sensitive}
