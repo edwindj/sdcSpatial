@@ -9,7 +9,7 @@ mask_grid(x, r, plot = FALSE)
 \arguments{
 \item{x}{coordinates}
 
-\item{r}{grid resolution}
+\item{r}{grid resolution, or a \code{SpatRaster} or \code{Raster} object from which the resolution is taken}
 
 \item{plot}{if \code{TRUE} the points (black) and the pertubation (red) will be plotted}
 }
@@ -49,9 +49,9 @@ x_d <- mask_donut(x, r_min=1, r_max=2, plot=TRUE)
 }
 }
 \seealso{
-Other point pertubation: 
-\code{\link{mask_random}()},
-\code{\link{mask_voronoi}()},
-\code{\link{mask_weighted_random}()}
+Other point pertubation:
+\code{\link[=mask_random]{mask_random()}},
+\code{\link[=mask_voronoi]{mask_voronoi()}},
+\code{\link[=mask_weighted_random]{mask_weighted_random()}}
 }
 \concept{point pertubation}

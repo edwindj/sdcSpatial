@@ -2,7 +2,7 @@
 #'
 #' Pertubates coordinates by rounding coordinates to grid coordinates
 #' @param x coordinates
-#' @param r grid resolution
+#' @param r grid resolution, or a `SpatRaster` or `Raster` object from which the resolution is taken
 #' @param plot if `TRUE` the points (black) and the pertubation (red) will be plotted
 #' @family point pertubation
 #' @example ./example/mask.R
@@ -13,8 +13,10 @@ mask_grid <- function(x, r, plot=FALSE){
       r <- c(r,r)
     }
     stopifnot(length(r) == 2)
-  } else if (is(r, "raster")){
+  } else if (is(r, "Raster")){
     r <- raster::res(r)
+  } else if (is(r, "SpatRaster") || is_sdc_rast(r)){
+    r <- terra::res(r)
   } else {
     stop("invalid input", call. = FALSE)
   }

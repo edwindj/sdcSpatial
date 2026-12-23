@@ -4,12 +4,12 @@
 #' assess the risk of disclosure on a location and to suppress or adjust
 #' revealing values at certain locations.
 #'
-#' `sdcSpatial` working horse is the [sdc_raster()] object upon which the
+#' `sdcSpatial` working horse is the [sdc_rast()] object upon which the
 #' following methods can be applied:
 #'
 #' @section Sensitivity assessment:
 #'
-#' - [`plot.sdc_raster()`], [plot_sensitive()]
+#' - [plot()][plot.sdc_rast()], [plot_sensitive()]
 #' - `print`
 #' - [is_sensitive()]
 #'
@@ -18,11 +18,15 @@
 #'  - [remove_sensitive()]
 #'  - [protect_smooth()]
 #'  - [protect_quadtree()]
+#'  - [protect_neighborhood()]
+#'  - [protect_wavelet()]
+#'  - [protect_coarsen()]
 #'
 #' @section Extraction:
 #'
-#'  - `sum`, extract the `sum` layer from a `sdc_raster` object
-#'  - `mean`, extract the `mean` layer from a `sdc_raster` object
+#'  - [release_rast()], get the safe cells, without the original records
+#'  - `sum`, extract the `sum` layer from a `sdc_rast` object
+#'  - `mean`, extract the `mean` layer from a `sdc_rast` object
 #'
 #' @references de Jonge, E., & de Wolf, P. P. (2016, September).
 #' Spatial smoothing and statistical disclosure control.
@@ -34,3 +38,10 @@
 #'  disclosure control on visualising geocoded population data using
 #' a structure in quadtrees, NTTS 2017
 "_PACKAGE"
+
+## usethis namespace: start
+#' @importFrom Rcpp sourceCpp
+#' @importFrom RcppParallel RcppParallelLibs
+#' @useDynLib sdcSpatial, .registration = TRUE
+## usethis namespace: end
+NULL

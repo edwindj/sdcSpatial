@@ -1,4 +1,8 @@
-#' Create a raster map with privacy awareness
+#' Create a raster map with privacy awareness (deprecated)
+#'
+#' `sdc_raster` is deprecated, because it is based on the `raster` package. Use [sdc_rast()] instead: it
+#' has the same arguments, and the functions of this package work for both. Note that the
+#' disclosure risk of a protected `sdc_rast` is calculated more strictly, see [protect_smooth()].
 #'
 #' `sdc_raster` creates multiple [`raster::raster`] objects
 #' ("count", "mean", "sum") from supplied point data `x` and calculates
@@ -37,7 +41,7 @@
 #' @example ./example/sdc_raster.R
 #' @export
 #' @importFrom methods is
-#' @family sensitive
+#' @keywords internal
 sdc_raster <- function( x
                       , variable
                       , r = 200
@@ -47,6 +51,8 @@ sdc_raster <- function( x
                       , ...
                       , field = variable
                       ){
+  .Deprecated("sdc_rast")
+
   if (!is(r, "Raster")){
     if (is.numeric(r) && length(r) < 3 ){
       r <- create_raster(x, res = r)
@@ -100,7 +106,6 @@ new_sdc_raster <- function( r
       max_risk = max_risk,
       min_count = min_count,
       risk_type = risk_type,
-      scale = scale, # needed for protecting operations
       type = type
     ), class="sdc_raster")
 }
