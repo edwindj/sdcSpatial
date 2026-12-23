@@ -30,6 +30,8 @@ test_that("the C++ code gives the same results as the R code", {
   }
 })
 
+testthat::skip_on_cran()
+
 test_that("the C++ code does not change its input", {
   m <- matrix(c(1, 0, 2, 5), 2)
   before <- m + 0

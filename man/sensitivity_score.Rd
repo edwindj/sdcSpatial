@@ -42,23 +42,6 @@ sensitivity_score(consumption, min_count = 20)
 }
 }
 \seealso{
-<<<<<<< HEAD
-Other sensitive: 
-\code{\link{disclosure_risk}()},
-\code{\link{is_sensitive}()},
-\code{\link{is_sensitive_at}()},
-\code{\link{plot_sensitive}()},
-\code{\link{remove_sensitive}()},
-\code{\link{sdc_raster}()}
-||||||| 33a6c46
-Other sensitive: 
-\code{\link{disclosure_risk}()},
-\code{\link{is_sensitive_at}()},
-\code{\link{is_sensitive}()},
-\code{\link{plot_sensitive}()},
-\code{\link{remove_sensitive}()},
-\code{\link{sdc_raster}()}
-=======
 Other sensitive:
 \code{\link[=disclosure_risk]{disclosure_risk()}},
 \code{\link[=is_sensitive]{is_sensitive()}},
@@ -67,6 +50,5 @@ Other sensitive:
 \code{\link[=release_rast]{release_rast()}},
 \code{\link[=remove_sensitive]{remove_sensitive()}},
 \code{\link[=sdc_rast]{sdc_rast()}}
->>>>>>> rcpparma
 }
 \concept{sensitive}

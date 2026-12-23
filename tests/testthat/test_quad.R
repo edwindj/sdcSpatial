@@ -6,7 +6,9 @@ test$value <- c(1,1,2,2,
                 3,3,4,4,
                 3,3,4,4) + 0.2 * rep(c(1,-1), each = 4) * (-1 + 2*(seq_len(16) %% 2))
 
-t_rast <- sdc_raster(test[,1:2], variable = test$value, r = 0.25, min_count = 2)
+expect_warning({
+  t_rast <- sdc_raster(test[,1:2], variable = test$value, r = 0.25, min_count = 2)
+})
 #plot(t_rast)
 
 qt <- protect_quadtree(t_rast)
@@ -21,7 +23,9 @@ qt <- protect_quadtree(t_rast)
 
 #plot(qt)
 
-t_rast <- sdc_raster(test[,1:2], variable = test$value, r = 0.25, min_count = 5)
+expect_warning({
+  t_rast <- sdc_raster(test[,1:2], variable = test$value, r = 0.25, min_count = 5)
+})
 #plot(t_rast)
 
 qt <- protect_quadtree(t_rast)
@@ -35,8 +39,9 @@ t2 <-
 ),
 -1)
 
-t_rast <- sdc_raster(t2[,1:2],variable = t2$value, r = 0.25, min_count = 2)
-
+expect_warning({
+  t_rast <- sdc_raster(t2[,1:2],variable = t2$value, r = 0.25, min_count = 2)
+})
 
 s_exp <- logical(16)
 s_exp[4] <- TRUE

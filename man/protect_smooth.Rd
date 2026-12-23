@@ -24,11 +24,6 @@ protect_smooth(x, ...)
 
 \item{...}{for a \code{sdc_raster} passed on to \code{\link[=smooth_raster]{smooth_raster()}}, otherwise not used.}
 
-<<<<<<< HEAD
-\item{...}{passed through to \code{\link[raster:focal]{raster::focal()}}.}
-||||||| 33a6c46
-\item{...}{passed through to \code{\link{focal}}.}
-=======
 \item{bw}{bandwidth: standard deviation of the kernel, in the units of the map.}
 
 \item{smooth_fact}{\code{integer}, only used for \code{keep_resolution = FALSE}: the cells of the result
@@ -42,7 +37,6 @@ divided by the weight in the center of the kernel. The latter is stricter.}
 }
 \value{
 object of the same class as \code{x}.
->>>>>>> rcpparma
 }
 \description{
 \code{protect_smooth} reduces the sensitivity by applying a Gaussian smoother,

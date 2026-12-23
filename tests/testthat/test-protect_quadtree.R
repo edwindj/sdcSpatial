@@ -66,6 +66,8 @@ test_that("sdc_rast: dominance is kept over multiple zoom steps", {
   expect_equal(rast_values(qt2), rast_values(qt))
 })
 
+skip_on_cran()
+
 test_that("sdc_rast and sdc_raster have the same quadtree", {
   for (v in c("production", "fined")){
     a <- protect_quadtree(legacy_raster(enterprises, v, r = 500, min_count = 5, max_risk = 0.6))

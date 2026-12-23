@@ -42,23 +42,6 @@ comprises the sum without the second largest value
 }
 }
 \seealso{
-<<<<<<< HEAD
-Other sensitive: 
-\code{\link{is_sensitive}()},
-\code{\link{is_sensitive_at}()},
-\code{\link{plot_sensitive}()},
-\code{\link{remove_sensitive}()},
-\code{\link{sdc_raster}()},
-\code{\link{sensitivity_score}()}
-||||||| 33a6c46
-Other sensitive: 
-\code{\link{is_sensitive_at}()},
-\code{\link{is_sensitive}()},
-\code{\link{plot_sensitive}()},
-\code{\link{remove_sensitive}()},
-\code{\link{sdc_raster}()},
-\code{\link{sensitivity_score}()}
-=======
 Other sensitive:
 \code{\link[=is_sensitive]{is_sensitive()}},
 \code{\link[=is_sensitive_at]{is_sensitive_at()}},
@@ -67,6 +50,5 @@ Other sensitive:
 \code{\link[=remove_sensitive]{remove_sensitive()}},
 \code{\link[=sdc_rast]{sdc_rast()}},
 \code{\link[=sensitivity_score]{sensitivity_score()}}
->>>>>>> rcpparma
 }
 \concept{sensitive}

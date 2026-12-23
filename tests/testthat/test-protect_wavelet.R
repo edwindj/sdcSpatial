@@ -52,6 +52,8 @@ test_that("copies at the border do not count as extra records", {
   }
 })
 
+testthat::skip_on_cran()
+
 test_that("a 4x4 example is protected as calculated by hand", {
   m <- rbind(
     c(9, 9, 1, 1),

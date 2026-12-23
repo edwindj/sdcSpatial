@@ -2,70 +2,70 @@
 # Generator token: 10BE3573-1514-4C36-9D1C-5A225CD40393
 
 donut_adjust <- function(d, outer, inner = 0) {
-    .Call('_sdcSpatial_donut_adjust', PACKAGE = 'sdcSpatial', d, outer, inner)
+    .Call(`_sdcSpatial_donut_adjust`, d, outer, inner)
 }
 
 dwt2_forward <- function(X, J, wavelet = "haar") {
-    .Call('_sdcSpatial_dwt2_forward', PACKAGE = 'sdcSpatial', X, J, wavelet)
+    .Call(`_sdcSpatial_dwt2_forward`, X, J, wavelet)
 }
 
 dwt2_inverse <- function(obj) {
-    .Call('_sdcSpatial_dwt2_inverse', PACKAGE = 'sdcSpatial', obj)
+    .Call(`_sdcSpatial_dwt2_inverse`, obj)
 }
 
 group_sum <- function(value, group, n) {
-    .Call('_sdcSpatial_group_sum', PACKAGE = 'sdcSpatial', value, group, n)
+    .Call(`_sdcSpatial_group_sum`, value, group, n)
 }
 
 largest_two <- function(group, value, n) {
-    .Call('_sdcSpatial_largest_two', PACKAGE = 'sdcSpatial', group, value, n)
+    .Call(`_sdcSpatial_largest_two`, group, value, n)
 }
 
 kernel_sum_cpp <- function(m, row, col, w, normalize) {
-    .Call('_sdcSpatial_kernel_sum_cpp', PACKAGE = 'sdcSpatial', m, row, col, w, normalize)
+    .Call(`_sdcSpatial_kernel_sum_cpp`, m, row, col, w, normalize)
 }
 
 kernel_max_cpp <- function(max, max2, row, col, w, normalize) {
-    .Call('_sdcSpatial_kernel_max_cpp', PACKAGE = 'sdcSpatial', max, max2, row, col, w, normalize)
+    .Call(`_sdcSpatial_kernel_max_cpp`, max, max2, row, col, w, normalize)
 }
 
 kernel_smooth_mass <- function(X, h) {
-    .Call('_sdcSpatial_kernel_smooth_mass', PACKAGE = 'sdcSpatial', X, h)
+    .Call(`_sdcSpatial_kernel_smooth_mass`, X, h)
 }
 
 kernel_smooth_fft <- function(X, h) {
-    .Call('_sdcSpatial_kernel_smooth_fft', PACKAGE = 'sdcSpatial', X, h)
+    .Call(`_sdcSpatial_kernel_smooth_fft`, X, h)
 }
 
 kernel_smooth_tiled <- function(X, h, tile_size = 128L) {
-    .Call('_sdcSpatial_kernel_smooth_tiled', PACKAGE = 'sdcSpatial', X, h, tile_size)
+    .Call(`_sdcSpatial_kernel_smooth_tiled`, X, h, tile_size)
 }
 
 quadcount <- function(d, resolution = 100L, J = 4L) {
-    .Call('_sdcSpatial_quadcount', PACKAGE = 'sdcSpatial', d, resolution, J)
+    .Call(`_sdcSpatial_quadcount`, d, resolution, J)
 }
 
 apply_gaussian_filter <- function(image, sigma, nthreads = -1L) {
-    .Call('_sdcSpatial_apply_gaussian_filter', PACKAGE = 'sdcSpatial', image, sigma, nthreads)
+    .Call(`_sdcSpatial_apply_gaussian_filter`, image, sigma, nthreads)
 }
 
 wavelet_scaling <- function(J, wavelet) {
-    .Call('_sdcSpatial_wavelet_scaling', PACKAGE = 'sdcSpatial', J, wavelet)
+    .Call(`_sdcSpatial_wavelet_scaling`, J, wavelet)
 }
 
 wavelet_filter <- function(X, keep, J, wavelet) {
-    .Call('_sdcSpatial_wavelet_filter', PACKAGE = 'sdcSpatial', X, keep, J, wavelet)
+    .Call(`_sdcSpatial_wavelet_filter`, X, keep, J, wavelet)
 }
 
 wavelet_support <- function(records, contributors, row, col, J, wavelet, min_weight, weighted) {
-    .Call('_sdcSpatial_wavelet_support', PACKAGE = 'sdcSpatial', records, contributors, row, col, J, wavelet, min_weight, weighted)
+    .Call(`_sdcSpatial_wavelet_support`, records, contributors, row, col, J, wavelet, min_weight, weighted)
 }
 
 wavelet_contributions <- function(sum, count, records, contributors, max, max2, keep, row, col, first_row, first_col, cells, J, wavelet, min_weight, weighted) {
-    .Call('_sdcSpatial_wavelet_contributions', PACKAGE = 'sdcSpatial', sum, count, records, contributors, max, max2, keep, row, col, first_row, first_col, cells, J, wavelet, min_weight, weighted)
+    .Call(`_sdcSpatial_wavelet_contributions`, sum, count, records, contributors, max, max2, keep, row, col, first_row, first_col, cells, J, wavelet, min_weight, weighted)
 }
 
 remove_finest <- function(keep, row, col, J, wavelet, part) {
-    .Call('_sdcSpatial_remove_finest', PACKAGE = 'sdcSpatial', keep, row, col, J, wavelet, part)
+    .Call(`_sdcSpatial_remove_finest`, keep, row, col, J, wavelet, part)
 }
 

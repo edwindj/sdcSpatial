@@ -54,18 +54,10 @@ resolution as \code{x} or keep the disaggregated raster resulting from
 \item{threshold}{cells with a lower (weighted) value of this threshold will be removed.}
 
 \item{type}{what is the type of smoothing (see \code{raster::focal()})}
-<<<<<<< HEAD
-
-\item{...}{passed through to \code{\link[raster:focal]{raster::focal()}}.}
-||||||| 33a6c46
-
-\item{...}{passed through to \code{\link{focal}}.}
-=======
 }
 \value{
 raster of the same class as \code{x}. For a \code{SpatRaster} the sum of each layer is preserved,
 and empty cells count as 0.
->>>>>>> rcpparma
 }
 \description{
 Create kde density version of a raster

@@ -35,23 +35,6 @@ plotted in red. The sensitive cells are determined using \code{\link{is_sensitiv
 Other plotting:
 \code{\link[=plot.sdc_raster]{plot.sdc_raster()}}
 
-<<<<<<< HEAD
-Other sensitive: 
-\code{\link{disclosure_risk}()},
-\code{\link{is_sensitive}()},
-\code{\link{is_sensitive_at}()},
-\code{\link{remove_sensitive}()},
-\code{\link{sdc_raster}()},
-\code{\link{sensitivity_score}()}
-||||||| 33a6c46
-Other sensitive: 
-\code{\link{disclosure_risk}()},
-\code{\link{is_sensitive_at}()},
-\code{\link{is_sensitive}()},
-\code{\link{remove_sensitive}()},
-\code{\link{sdc_raster}()},
-\code{\link{sensitivity_score}()}
-=======
 Other sensitive:
 \code{\link[=disclosure_risk]{disclosure_risk()}},
 \code{\link[=is_sensitive]{is_sensitive()}},
@@ -60,7 +43,6 @@ Other sensitive:
 \code{\link[=remove_sensitive]{remove_sensitive()}},
 \code{\link[=sdc_rast]{sdc_rast()}},
 \code{\link[=sensitivity_score]{sensitivity_score()}}
->>>>>>> rcpparma
 }
 \concept{plotting}
 \concept{sensitive}

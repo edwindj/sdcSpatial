@@ -79,28 +79,4 @@ prod <- sdc_rast(enterprises, "production", r = 500)
 print(prod)
 }
 }
-<<<<<<< HEAD
-\seealso{
-Other sensitive: 
-\code{\link{disclosure_risk}()},
-\code{\link{is_sensitive}()},
-\code{\link{is_sensitive_at}()},
-\code{\link{plot_sensitive}()},
-\code{\link{remove_sensitive}()},
-\code{\link{sensitivity_score}()}
-}
-\concept{sensitive}
-||||||| 33a6c46
-\seealso{
-Other sensitive: 
-\code{\link{disclosure_risk}()},
-\code{\link{is_sensitive_at}()},
-\code{\link{is_sensitive}()},
-\code{\link{plot_sensitive}()},
-\code{\link{remove_sensitive}()},
-\code{\link{sensitivity_score}()}
-}
-\concept{sensitive}
-=======
 \keyword{internal}
->>>>>>> rcpparma
