@@ -86,28 +86,18 @@
 <span><span class="co"># show which raster cells are sensitive</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">production</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-example-1.png" alt="" width="100%"></p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a></span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co"># but we can also retrieve directly the raster</span></span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>sensitive <span class="ot">&lt;-</span> <span class="fu">is_sensitive</span>(production)</span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="st">```</span><span class="at"> r</span></span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="at"># what is the sensitivy fraction?</span></span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="at">||||||| 33a6c46</span></span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="at">&lt;img src="man/figures/README-example-2.png" width="100%" /&gt;</span></span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="st">```</span> r</span>
-<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co"># what is the sensitivy fraction?</span></span>
-<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="sc">==</span><span class="er">=====</span></span>
-<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co"># what is the sensitivity fraction?</span></span>
-<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="er">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span> rcpparma</span>
-<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="fu">sensitivity_score</span>(production)</span>
-<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; [1] 0.6328234</span></span>
-<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a></span>
-<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co"># let's smooth to reduce the sensitivity</span></span>
-<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a>smoothed <span class="ot">&lt;-</span> <span class="fu">protect_smooth</span>(production, <span class="at">bw =</span> <span class="dv">400</span>)</span>
-<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a><span class="fu">plot</span>(smoothed)</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
+<span><span class="co"># but we can also retrieve directly the raster</span></span>
+<span><span class="va">sensitive</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/is_sensitive.html">is_sensitive</a></span><span class="op">(</span><span class="va">production</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># what is the sensitivity fraction?</span></span>
+<span><span class="fu"><a href="reference/sensitivity_score.html">sensitivity_score</a></span><span class="op">(</span><span class="va">production</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0.6328234</span></span>
+<span></span>
+<span><span class="co"># let's smooth to reduce the sensitivity</span></span>
+<span><span class="va">smoothed</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/protect_smooth.html">protect_smooth</a></span><span class="op">(</span><span class="va">production</span>, bw <span class="op">=</span> <span class="fl">400</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">smoothed</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-example-2.png" alt="" width="100%"></p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
@@ -115,73 +105,58 @@
 <span><span class="va">smoothed</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/protect_smooth.html">protect_smooth</a></span><span class="op">(</span><span class="va">production</span>, bw <span class="op">=</span> <span class="fl">400</span>, smooth_fact <span class="op">=</span> <span class="fl">4</span>, keep_resolution <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">smoothed</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-example-3.png" alt="" width="100%"></p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a></span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="sc">&lt;</span><span class="er">&lt;&lt;&lt;&lt;&lt;&lt;</span> HEAD</span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co"># what is the sensitivy fraction?</span></span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="sc">||</span><span class="er">|||||</span> <span class="dv">33</span>a6c46</span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co"># what is the sensitivy fraction?</span></span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="sc">==</span><span class="er">=====</span></span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co"># what is the sensitivity fraction?</span></span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="er">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span> rcpparma</span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="fu">sensitivity_score</span>(smoothed)</span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; [1] 0.003305947</span></span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a></span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="sc">&lt;</span><span class="er">&lt;&lt;&lt;&lt;&lt;&lt;</span> HEAD</span>
-<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co"># let's remove the sensitive data.</span></span>
-<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>smoothed_safe <span class="ot">&lt;-</span> <span class="fu">remove_sensitive</span>(smoothed, <span class="at">min_count =</span> <span class="dv">3</span>)</span>
-<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="fu">plot</span>(smoothed_safe)</span></code></pre></div>
-<p><img src="reference/figures/README-example-5.png" width="100%"></p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a></span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co"># let's communicate!</span></span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>production_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(smoothed_safe)</span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>production_total <span class="ot">&lt;-</span> <span class="fu">sum</span>(smoothed_safe)</span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="sc">||</span><span class="er">|||||</span> <span class="dv">33</span>a6c46</span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co"># let's remove the sensitive data.</span></span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>smoothed_safe <span class="ot">&lt;-</span> <span class="fu">remove_sensitive</span>(smoothed, <span class="at">min_count =</span> <span class="dv">3</span>)</span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="fu">plot</span>(smoothed_safe)</span></code></pre></div>
-<p><img src="reference/figures/README-example-5.png" width="100%"></p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># let's communicate!</span></span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>production_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(smoothed_safe)</span>
-<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>production_total <span class="ot">&lt;-</span> <span class="fu">sum</span>(smoothed_safe)</span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="sc">==</span><span class="er">=====</span></span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co"># let's communicate! This removes the remaining sensitive cells and the original data</span></span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>safe <span class="ot">&lt;-</span> <span class="fu">release_rast</span>(smoothed, <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"sum"</span>))</span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="sc">&gt;</span><span class="er">&gt;&gt;&gt;&gt;&gt;&gt;</span> rcpparma</span>
-<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a></span>
-<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co"># and create a contour plot</span></span>
-<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">contour</span>(safe<span class="sc">$</span>mean, <span class="at">filled =</span> <span class="cn">TRUE</span>, <span class="at">nlevels =</span> <span class="dv">6</span>, <span class="at">main =</span> <span class="st">"Mean production"</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
+<span><span class="co"># what is the sensitivity fraction?</span></span>
+<span><span class="fu"><a href="reference/sensitivity_score.html">sensitivity_score</a></span><span class="op">(</span><span class="va">smoothed</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0.003305947</span></span>
+<span></span>
+<span><span class="co"># let's communicate! This removes the remaining sensitive cells and the original data</span></span>
+<span><span class="va">safe</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/release_rast.html">release_rast</a></span><span class="op">(</span><span class="va">smoothed</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean"</span>, <span class="st">"sum"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># and create a contour plot</span></span>
+<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/contour.html" class="external-link">contour</a></span><span class="op">(</span><span class="va">safe</span><span class="op">$</span><span class="va">mean</span>, filled <span class="op">=</span> <span class="cn">TRUE</span>, nlevels <span class="op">=</span> <span class="fl">6</span>, main <span class="op">=</span> <span class="st">"Mean production"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-example-4.png" alt="" width="100%"></p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="sc">&lt;</span><span class="er">&lt;&lt;&lt;&lt;&lt;&lt;</span> HEAD</span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a></span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co"># generated with R 3.6 &gt;=</span></span>
-<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#col &lt;- hcl.colors(11, rev=TRUE)</span></span>
-<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>col <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#FDE333"</span>, <span class="st">"#C2DE34"</span>, <span class="st">"#7ED357"</span>, <span class="st">"#00C475"</span>, <span class="st">"#00B28A"</span>, <span class="st">"#009B95"</span></span>
-<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>        ,  <span class="st">"#008298"</span>, <span class="st">"#006791"</span>, <span class="st">"#274983"</span>, <span class="st">"#44286E"</span>, <span class="st">"#4B0055"</span></span>
-<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>        )</span>
-<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">filledContour</span>(production_total, <span class="at">nlevels =</span> <span class="dv">11</span></span>
-<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>             , <span class="at">col =</span> col</span>
-<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a>             , <span class="at">main=</span><span class="st">"Total production"</span>)</span>
-<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="sc">||</span><span class="er">|||||</span> <span class="dv">33</span>a6c46</span>
-<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a></span>
-<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co"># generated with R 3.6 &gt;=</span></span>
-<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#col &lt;- hcl.colors(11, rev=TRUE)</span></span>
-<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>col <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#FDE333"</span>, <span class="st">"#C2DE34"</span>, <span class="st">"#7ED357"</span>, <span class="st">"#00C475"</span>, <span class="st">"#00B28A"</span>, <span class="st">"#009B95"</span></span>
-<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a>        ,  <span class="st">"#008298"</span>, <span class="st">"#006791"</span>, <span class="st">"#274983"</span>, <span class="st">"#44286E"</span>, <span class="st">"#4B0055"</span></span>
-<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a>        )</span>
-<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">filledContour</span>(production_total, <span class="at">nlevels =</span> <span class="dv">11</span></span>
-<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a>             , <span class="at">col =</span> col</span>
-<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a>             , <span class="at">main=</span><span class="st">"Total production"</span>)</span>
-<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="sc">==</span><span class="er">=====</span></span>
-<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">contour</span>(</span>
-<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a>  safe<span class="sc">$</span>sum,</span>
-<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a>  <span class="at">filled =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a>  <span class="at">nlevels =</span> <span class="dv">11</span>,</span>
-<span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a>  <span class="at">col =</span> <span class="fu">hcl.colors</span>(<span class="dv">11</span>, <span class="at">rev =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Total production"</span></span>
-<span id="cb9-29"><a href="#cb9-29" tabindex="-1"></a>)</span>
-<span id="cb9-30"><a href="#cb9-30" tabindex="-1"></a><span class="sc">&gt;</span><span class="er">&gt;&gt;&gt;&gt;&gt;&gt;</span> rcpparma</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/contour.html" class="external-link">contour</a></span><span class="op">(</span></span>
+<span>  <span class="va">safe</span><span class="op">$</span><span class="va">sum</span>,</span>
+<span>  filled <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  nlevels <span class="op">=</span> <span class="fl">11</span>,</span>
+<span>  col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">11</span>, rev <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>  main <span class="op">=</span> <span class="st">"Total production"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-example-5.png" alt="" width="100%"></p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">unemployed</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/sdc_rast.html">sdc_rast</a></span><span class="op">(</span></span>
+<span>  <span class="va">dwellings</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>  <span class="va">dwellings</span><span class="op">$</span><span class="va">unemployed</span>,</span>
+<span>  r <span class="op">=</span> <span class="fl">200</span>,</span>
+<span>  min_count <span class="op">=</span> <span class="fl">10</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/sensitivity_score.html">sensitivity_score</a></span><span class="op">(</span><span class="va">unemployed</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0.4572576</span></span>
+<span></span>
+<span><span class="va">protected</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/protect_wavelet.html">protect_wavelet</a></span><span class="op">(</span><span class="va">unemployed</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/sensitivity_score.html">sensitivity_score</a></span><span class="op">(</span><span class="va">protected</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0.005380201</span></span>
+<span></span>
+<span><span class="co"># blocks instead of a smooth map</span></span>
+<span><span class="va">blocks</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/protect_wavelet.html">protect_wavelet</a></span><span class="op">(</span><span class="va">unemployed</span>, wf <span class="op">=</span> <span class="st">"haar"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/sensitivity_score.html">sensitivity_score</a></span><span class="op">(</span><span class="va">blocks</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0</span></span>
+<span></span>
+<span><span class="co"># \donttest{</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">protected</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-example2-1.png" alt="" width="100%"></p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">blocks</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-example2-2.png" alt="" width="100%"></p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># the remaining sensitive cells are removed</span></span>
+<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="reference/release_rast.html">release_rast</a></span><span class="op">(</span><span class="va">protected</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-example2-3.png" alt="" width="100%"></p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># }</span></span></code></pre></div>
 </div>
 </div>
 
