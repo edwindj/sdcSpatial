@@ -241,10 +241,6 @@ observations.
 Each detail is a difference between two sides, for example left and right. It is kept when
 both sides have at least `min_count` observations. Dense areas therefore keep more details than sparse areas.
 
-<<<<<<< HEAD
-
-||||||| 33a6c46
-=======
 ```{r}
 fined_wavelet <- protect_wavelet(fined)
 plot(fined_wavelet, col = col)
@@ -309,4 +305,3 @@ in most cases it is enough to change the name. The differences are:
 
 `sdcSpatial` builds upon the excellent [terra](https://cran.r-project.org/package=terra) package, and before that
 on its predecessor [raster](https://cran.r-project.org/package=raster).
->>>>>>> rcpparma
